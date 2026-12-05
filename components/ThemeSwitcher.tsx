@@ -7,6 +7,7 @@ const THEMES: { id: Theme; label: string; short: string }[] = [
   { id: 'refined', label: '精致极简', short: 'A' },
   { id: 'editorial', label: '杂志编辑', short: 'B' },
   { id: 'terminal', label: 'AI 终端', short: 'C' },
+  { id: 'bluegray', label: '蓝灰素简', short: 'D' },
 ]
 
 interface ThemeSwitcherProps {

@@ -22,6 +22,11 @@ export const THEME_OPTIONS = [
     label: 'AI 终端',
     description: '偏技术感的深色终端界面',
   },
+  {
+    id: 'bluegray',
+    label: '蓝灰素简',
+    description: '木羽品牌蓝灰色系，安静克制的阅读风格',
+  },
 ] as const
 
 export type Theme = (typeof THEME_OPTIONS)[number]['id']

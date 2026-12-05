@@ -41,6 +41,12 @@ const HomeVariantC = dynamic<HomeProps>(() =>
   ),
 )
 
+const HomeVariantD = dynamic<HomeProps>(() =>
+  import('@/components/themes/HomeVariantD').then(
+    (module) => module.HomeVariantD,
+  ),
+)
+
 function injectFont(id: string, href: string) {
   if (typeof document === 'undefined') return
   if (!document.getElementById(id)) {
@@ -82,7 +88,9 @@ export function HomeClient(props: HomeProps) {
         ? HomeVariantB
         : theme === 'terminal'
           ? HomeVariantC
-          : HomeDefault
+          : theme === 'bluegray'
+            ? HomeVariantD
+            : HomeDefault
 
   return <ThemeComponent {...props} />
 }

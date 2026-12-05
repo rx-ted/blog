@@ -1838,6 +1838,90 @@ textarea:focus {
   border-top-color: #2a2f48;
 }
 
+/* ── 主题：蓝灰素简 (bluegray / MUYU) ── */
+[data-theme="bluegray"] {
+  --background: #fcfcfc;
+  --foreground: #24292f;
+  --editor-app-bg: #fcfcfc;
+  --editor-panel: #fcfcfa;
+  --editor-soft: #efeeea;
+  --editor-line: #d9dde1;
+  --editor-ink: #24292f;
+  --editor-muted: #5c6670;
+  --editor-accent: #3f6a7f;
+  --editor-accent-ink: #f7f9fa;
+  --editor-link: #356f8a;
+  --editor-code-bg: #f6f7f8;
+  --editor-code-border: #d9dde1;
+  --editor-quote-bg: #f7f7f5;
+  --editor-selection: rgba(63, 106, 127, 0.14);
+  --stone-gray: #7a858f;
+  --border-warm: #d9dde1;
+  --logo-font:
+    ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB",
+    sans-serif;
+  --article-heading: #1f252b;
+  --article-body: #333b42;
+  --article-quote: #4f5962;
+  --article-quote-border: #7f93a3;
+  --article-quote-nested-border: #9aabb7;
+  --article-quote-nested-bg: rgba(63, 106, 127, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="bluegray"] {
+    --background: #15191d;
+    --foreground: #e7eaee;
+    --editor-app-bg: #15191d;
+    --editor-panel: #1d2329;
+    --editor-soft: #262d35;
+    --editor-line: #36404a;
+    --editor-ink: #e7eaee;
+    --editor-muted: #aab4bf;
+    --editor-accent: #8cb6ca;
+    --editor-accent-ink: #15191d;
+    --editor-link: #9cc4d8;
+    --editor-code-bg: #12171b;
+    --editor-code-border: #36404a;
+    --editor-quote-bg: #1d2329;
+    --editor-selection: rgba(140, 182, 202, 0.2);
+    --stone-gray: #8f9aa5;
+    --border-warm: #36404a;
+    --logo-font:
+      ui-sans-serif, system-ui, -apple-system, "PingFang SC",
+      "Hiragino Sans GB", sans-serif;
+    --article-heading: #edf1f5;
+    --article-body: #cfd8e1;
+    --article-quote: #b3bfca;
+    --article-quote-border: #8cb6ca;
+    --article-quote-nested-border: #6f93a8;
+    --article-quote-nested-bg: rgba(140, 182, 202, 0.08);
+  }
+}
+
+/* ── 蓝灰素简主题：文章内容适配 ── */
+[data-theme="bluegray"] :is(.novel-prose, .rich-content) h1,
+[data-theme="bluegray"] :is(.novel-prose, .rich-content) h2,
+[data-theme="bluegray"] :is(.novel-prose, .rich-content) h3 {
+  color: var(--article-heading);
+}
+
+[data-theme="bluegray"] :is(.novel-prose, .rich-content) blockquote {
+  border-left-color: var(--article-quote-border);
+  color: var(--article-quote);
+}
+
+[data-theme="bluegray"] :is(.novel-prose, .rich-content) a {
+  color: var(--editor-link);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="bluegray"] .search-panel {
+    background: var(--editor-panel) !important;
+    border-color: var(--editor-line) !important;
+  }
+}
+
 /* ── 杂志编辑主题：文章内容适配 ── */
 [data-theme="editorial"] :is(.novel-prose, .rich-content) h1,
 [data-theme="editorial"] :is(.novel-prose, .rich-content) h2,
@@ -1867,6 +1951,13 @@ textarea:focus {
 
 /* 精致极简：860px 宽度 */
 [data-theme="refined"] .site-header-inner {
+  max-width: 860px;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+/* 蓝灰素简：860px 宽度 */
+[data-theme="bluegray"] .site-header-inner {
   max-width: 860px;
   padding-left: 32px;
   padding-right: 32px;
@@ -1915,6 +2006,11 @@ textarea:focus {
   max-width: 860px;
 }
 
+/* 蓝灰素简：860px */
+[data-theme="bluegray"] .page-main {
+  max-width: 860px;
+}
+
 /* 杂志编辑：正文回到可阅读宽度 */
 [data-theme="editorial"] .page-main {
   max-width: 860px;
@@ -1938,13 +2034,15 @@ textarea:focus {
 
   [data-theme="refined"] .site-header-inner,
   [data-theme="editorial"] .site-header-inner,
-  [data-theme="terminal"] .site-header-inner {
+  [data-theme="terminal"] .site-header-inner,
+  [data-theme="bluegray"] .site-header-inner {
     padding-left: 16px;
     padding-right: 16px;
   }
 
   [data-theme="editorial"] .page-main,
-  [data-theme="terminal"] .page-main {
+  [data-theme="terminal"] .page-main,
+  [data-theme="bluegray"] .page-main {
     padding-left: 16px;
     padding-right: 16px;
   }
@@ -1953,6 +2051,18 @@ textarea:focus {
     padding-left: 16px !important;
     padding-right: 16px !important;
     padding-bottom: 96px !important;
+  }
+
+  .theme-home-bluegray .bluegray-home-main {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    padding-bottom: 96px !important;
+  }
+
+  .theme-home-bluegray .bluegray-post-link {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding: 22px 0 !important;
   }
 
   .theme-home-refined .refined-toolbar-head {

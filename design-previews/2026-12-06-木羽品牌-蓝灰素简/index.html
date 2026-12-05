@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蓝灰素简 · 木羽品牌视觉预览</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f3f1;
+      --ink: #24292f;
+      --muted: #5c6670;
+      --line: #d9dde1;
+      --brand: #3f6a7f;
+      --brand-soft: #dbe7ee;
+      --paper: #fcfcfc;
+      --paper-2: #fcfcfa;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 28px 72px; }
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      color: var(--brand);
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin: 0; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      gap: 28px;
+      align-items: end;
+      padding: 28px 0 30px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+      font-weight: 700;
+      color: #1e2328;
+    }
+    .hero h1 .cn { display: block; }
+    .hero h1 .en {
+      display: block;
+      margin-top: 8px;
+      font-size: .42em;
+      font-weight: 600;
+      letter-spacing: .18em;
+      color: var(--brand);
+    }
+    .hero .tagline {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #2f3a42;
+      letter-spacing: .02em;
+    }
+    .hero .tagline-en {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      color: var(--muted);
+    }
+    .hero-side {
+      padding: 22px 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .hero-side .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .hero-side .manifesto {
+      font-size: 18px;
+      line-height: 1.9;
+      color: #2d343a;
+    }
+    .hero-side .manifesto strong { color: var(--brand); font-weight: 700; }
+    .hero-side .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #3d4a54;
+      background: #eef1f3;
+      border: 1px solid #e1e5e9;
+    }
+    .chip span { color: var(--muted); margin-left: 6px; }
+
+    .section { margin-top: 34px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .section-head .sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* palette */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .theme-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 6px 24px rgba(36, 41, 47, .04);
+    }
+    .theme-card .theme-name {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      background: #fbfbfa;
+    }
+    .theme-name .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      display: inline-block; margin-right: 8px; vertical-align: middle;
+    }
+    .swatches { padding: 18px; display: grid; gap: 10px; }
+    .swatch-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto auto;
+      gap: 12px;
+      align-items: center;
+      font-size: 12px;
+    }
+    .swatch-color {
+      width: 44px; height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+    }
+    .swatch-name { color: #2f363d; font-weight: 500; }
+    .swatch-hex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #5a646e; }
+    .swatch-var { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #7a848e; font-size: 11px; text-align: right; }
+    .theme-preview {
+      margin: 0 18px 18px;
+      border-radius: 12px;
+      padding: 22px;
+      border: 1px solid transparent;
+    }
+    .theme-preview .p-label {
+      font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      margin-bottom: 10px; opacity: .75;
+    }
+    .theme-preview h3 { font-size: 22px; line-height: 1.3; margin-bottom: 8px; letter-spacing: -.01em; }
+    .theme-preview p { font-size: 13px; line-height: 1.75; margin-bottom: 14px; max-width: 420px; }
+    .preview-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid transparent; text-decoration: none; cursor: default;
+    }
+    .btn-ghost { background: transparent; border-color: currentColor; }
+    .link-sample { font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* semantic */
+    .semantic-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .semantic-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .semantic-card .top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .semantic-card .dot-lg { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(0,0,0,.06); }
+    .semantic-card .name { font-size: 14px; font-weight: 700; color: #2a3138; }
+    .semantic-card .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .semantic-pair { display: grid; gap: 6px; }
+    .semantic-pair .row {
+      display: flex; justify-content: space-between; gap: 10px;
+      font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #5a646e;
+    }
+    .semantic-pair .row b { font-family: ui-sans-serif, system-ui, sans-serif; color: #6a747e; font-weight: 600; }
+
+    /* components */
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .comp-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-width: 0;
+    }
+    .comp-label {
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--muted);
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    .sample-card {
+      background: #fcfcfa;
+      border: 1px solid #d9dde1;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(36,41,47,.05), 0 1px 3px rgba(36,41,47,.04);
+    }
+    .sample-card .kicker { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #3f6a7f; margin-bottom: 8px; }
+    .sample-card h4 { margin: 0 0 8px; font-size: 18px; color: #24292f; line-height: 1.35; }
+    .sample-card p { margin: 0 0 14px; font-size: 13px; color: #5c6670; line-height: 1.75; }
+    .sample-card .meta-line { font-size: 12px; color: #7a848e; }
+    .btn-primary {
+      background: #3f6a7f; color: #f7f9fa; border: none;
+      padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center;
+    }
+    .btn-secondary {
+      background: #efeeea; color: #24292f; border: 1px solid #d9dde1;
+      padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .input-sample {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #d9dde1;
+      background: #fcfcfc; color: #24292f; font-size: 13px; margin-bottom: 10px;
+    }
+    .input-sample::placeholder { color: #8a949e; }
+    .hint { font-size: 12px; color: #5c6670; }
+    .hint a { color: #356f8a; text-decoration: underline; text-underline-offset: 3px; }
+    .type-sample .t-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #3f6a7f; margin-bottom: 10px;
+    }
+    .type-sample h4 { margin: 0 0 10px; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; color: #24292f; }
+    .type-sample p { margin: 0 0 10px; font-size: 14px; line-height: 1.85; color: #5c6670; }
+    .type-sample .quote {
+      margin-top: 14px; padding: 10px 0 10px 14px; border-left: 3px solid #7f93a3;
+      color: #4a5660; font-size: 14px; line-height: 1.8;
+    }
+
+    /* principles */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .principle {
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .principle .icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #eef3f6; color: #3f6a7f;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; margin-bottom: 14px;
+    }
+    .principle h3 { font-size: 15px; margin-bottom: 6px; color: #24292f; }
+    .principle p { font-size: 13px; color: #5c6670; line-height: 1.75; }
+
+    .footer-note {
+      margin-top: 36px;
+      padding: 18px 20px;
+      border: 1px solid #dbe2e8;
+      background: #f6f8fa;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #55616c;
+      line-height: 1.75;
+    }
+    .footer-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: #edf1f4;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .palette-grid { grid-template-columns: 1fr; }
+      .semantic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .component-grid { grid-template-columns: 1fr; }
+      .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .swatch-var { display: none; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 24px 18px 48px; }
+      .semantic-grid, .principles { grid-template-columns: 1fr; }
+      .swatch-row { grid-template-columns: 40px minmax(0,1fr) auto; }
+      .swatch-hex { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="eyebrow">BRAND PREVIEW · 蓝灰素简 · 2026-12-06</p>
+
+    <header class="hero">
+      <div>
+        <h1>
+          <span class="cn">木羽</span>
+          <span class="en">MUYU · RXTED</span>
+        </h1>
+        <p class="tagline">扎根于当下，自由向远方。</p>
+        <p class="tagline-en">ROOT DEEP · FLY FAR</p>
+      </div>
+      <aside class="hero-side">
+        <p class="label">Brand Manifesto</p>
+        <p class="manifesto"><strong>木</strong>有根，<strong>羽</strong>有翼。<br>既要脚踏实地，也要仰望星空。<br>在积累中成长，在探索中前行。</p>
+        <div class="keywords">
+          <span class="chip">成长 <span>Growth</span></span>
+          <span class="chip">探索 <span>Explore</span></span>
+          <span class="chip">独立 <span>Independent</span></span>
+          <span class="chip">思考 <span>Thoughts</span></span>
+          <span class="chip">创造 <span>Create</span></span>
+        </div>
+      </aside>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>品牌色彩 / Light &amp; Dark</h2>
+        <p class="sub">低饱和蓝灰色系 · 语义变量统一（<code style="font-family:ui-monospace,Menlo,monospace;font-size:12px;">--muyu-*</code>）</p>
+      </div>
+      <div class="palette-grid">
+        <!-- Light -->
+        <div class="theme-card">
+          <div class="theme-name">
+            <span><span class="dot" style="background:#fcfcfc;border:1px solid #d9dde1;"></span>Light Theme</span>
+            <span style="color:#7a848e;font-weight:500;">浅色主题</span>
+          </div>
+          <div class="swatches">
+            <div class="swatch-row"><div class="swatch-color" style="background:#fcfcfc;"></div><div class="swatch-name">页面背景 Background</div><div class="swatch-hex">#fcfcfc</div><div class="swatch-var">--muyu-background</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#fcfcfa;"></div><div class="swatch-name">主要表面 Surface</div><div class="swatch-hex">#fcfcfa</div><div class="swatch-var">--muyu-surface</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#efeeea;"></div><div class="swatch-name">次级表面 Surface Secondary</div><div class="swatch-hex">#efeeea</div><div class="swatch-var">--muyu-surface-secondary</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#24292f;"></div><div class="swatch-name">主要文字 Foreground</div><div class="swatch-hex">#24292f</div><div class="swatch-var">--muyu-foreground</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#5c6670;"></div><div class="swatch-name">次要文字 Muted Foreground</div><div class="swatch-hex">#5c6670</div><div class="swatch-var">--muyu-muted-foreground</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#3f6a7f;"></div><div class="swatch-name">品牌主色 Primary</div><div class="swatch-hex">#3f6a7f</div><div class="swatch-var">--muyu-primary</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#7f93a3;"></div><div class="swatch-name">强调色 Accent</div><div class="swatch-hex">#7f93a3</div><div class="swatch-var">--muyu-accent</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#d9dde1;"></div><div class="swatch-name">边框 Border</div><div class="swatch-hex">#d9dde1</div><div class="swatch-var">--muyu-border</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#356f8a;"></div><div class="swatch-name">链接 Link</div><div class="swatch-hex">#356f8a</div><div class="swatch-var">--muyu-link</div></div>
+          </div>
+          <div class="theme-preview" style="background:#fcfcfa;color:#24292f;border-color:#d9dde1;">
+            <p class="p-label" style="color:#5c6670;">Preview · Light</p>
+            <h3>在积累中成长，<br>在探索中前行。</h3>
+            <p style="color:#5c6670;">记录技术实践与知识积累，分享独立思考与生活感悟。保持好奇，持续学习，认真创造。</p>
+            <div class="preview-row">
+              <span class="btn" style="background:#3f6a7f;color:#f7f9fa;">阅读文章</span>
+              <span class="btn btn-ghost" style="color:#3f6a7f;border-color:#c7d5de;">关于木羽</span>
+              <span class="link-sample" style="color:#356f8a;">查看归档 →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark -->
+        <div class="theme-card">
+          <div class="theme-name">
+            <span><span class="dot" style="background:#15191d;border:1px solid #5a6672;"></span>Dark Theme</span>
+            <span style="color:#7a848e;font-weight:500;">深色主题</span>
+          </div>
+          <div class="swatches">
+            <div class="swatch-row"><div class="swatch-color" style="background:#15191d;"></div><div class="swatch-name">页面背景 Background</div><div class="swatch-hex">#15191d</div><div class="swatch-var">--muyu-background</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#1d2329;"></div><div class="swatch-name">主要表面 Surface</div><div class="swatch-hex">#1d2329</div><div class="swatch-var">--muyu-surface</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#262d35;"></div><div class="swatch-name">次级表面 Surface Secondary</div><div class="swatch-hex">#262d35</div><div class="swatch-var">--muyu-surface-secondary</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#e7eaee;"></div><div class="swatch-name">主要文字 Foreground</div><div class="swatch-hex">#e7eaee</div><div class="swatch-var">--muyu-foreground</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#aab4bf;"></div><div class="swatch-name">次要文字 Muted Foreground</div><div class="swatch-hex">#aab4bf</div><div class="swatch-var">--muyu-muted-foreground</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#8cb6ca;"></div><div class="swatch-name">品牌主色 Primary</div><div class="swatch-hex">#8cb6ca</div><div class="swatch-var">--muyu-primary</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#95a7b6;"></div><div class="swatch-name">强调色 Accent</div><div class="swatch-hex">#95a7b6</div><div class="swatch-var">--muyu-accent</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#36404a;"></div><div class="swatch-name">边框 Border</div><div class="swatch-hex">#36404a</div><div class="swatch-var">--muyu-border</div></div>
+            <div class="swatch-row"><div class="swatch-color" style="background:#9cc4d8;"></div><div class="swatch-name">链接 Link</div><div class="swatch-hex">#9cc4d8</div><div class="swatch-var">--muyu-link</div></div>
+          </div>
+          <div class="theme-preview" style="background:#1d2329;color:#e7eaee;border-color:#36404a;">
+            <p class="p-label" style="color:#aab4bf;">Preview · Dark</p>
+            <h3>在积累中成长，<br>在探索中前行。</h3>
+            <p style="color:#aab4bf;">记录技术实践与知识积累，分享独立思考与生活感悟。保持好奇，持续学习，认真创造。</p>
+            <div class="preview-row">
+              <span class="btn" style="background:#8cb6ca;color:#15191d;">阅读文章</span>
+              <span class="btn btn-ghost" style="color:#8cb6ca;border-color:#3e4d58;">关于木羽</span>
+              <span class="link-sample" style="color:#9cc4d8;">查看归档 →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>状态反馈色 / Semantic</h2>
+        <p class="sub">用于表单反馈、操作结果、提示信息与异常状态</p>
+      </div>
+      <div class="semantic-grid">
+        <div class="semantic-card">
+          <div class="top">
+            <div class="dot-lg" style="background:#4f8a68;"></div>
+            <div><div class="name">Success</div><div class="meta">成功</div></div>
+          </div>
+          <div class="semantic-pair">
+            <div class="row"><b>Light</b><span>#4f8a68</span></div>
+            <div class="row"><b>Dark</b><span>#8bc4a0</span></div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="top">
+            <div class="dot-lg" style="background:#b07a3a;"></div>
+            <div><div class="name">Warning</div><div class="meta">警告</div></div>
+          </div>
+          <div class="semantic-pair">
+            <div class="row"><b>Light</b><span>#b07a3a</span></div>
+            <div class="row"><b>Dark</b><span>#d8b06a</span></div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="top">
+            <div class="dot-lg" style="background:#c45b55;"></div>
+            <div><div class="name">Destructive</div><div class="meta">危险</div></div>
+          </div>
+          <div class="semantic-pair">
+            <div class="row"><b>Light</b><span>#c45b55</span></div>
+            <div class="row"><b>Dark</b><span>#e28a84</span></div>
+          </div>
+        </div>
+        <div class="semantic-card">
+          <div class="top">
+            <div class="dot-lg" style="background:#5b86a3;"></div>
+            <div><div class="name">Info</div><div class="meta">信息</div></div>
+          </div>
+          <div class="semantic-pair">
+            <div class="row"><b>Light</b><span>#5b86a3</span></div>
+            <div class="row"><b>Dark</b><span>#9bc5de</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>组件示例 / Components</h2>
+        <p class="sub">基于语义变量的基础界面样式（Light）</p>
+      </div>
+      <div class="component-grid">
+        <div class="comp-card">
+          <p class="comp-label">文章卡片</p>
+          <div class="sample-card">
+            <p class="kicker">GROWTH · 生长</p>
+            <h4>在长期主义里打磨自己的工具</h4>
+            <p>记录一次从需求到实现的过程：如何把零散的想法沉淀成可复用的系统。</p>
+            <div class="meta-line">2026-12-06 · 8 min read</div>
+          </div>
+        </div>
+        <div class="comp-card">
+          <p class="comp-label">按钮与表单</p>
+          <div class="btn-row">
+            <span class="btn-primary">主要操作</span>
+            <span class="btn-secondary">次要操作</span>
+          </div>
+          <input class="input-sample" type="text" placeholder="输入关键词搜索文章…" readonly>
+          <p class="hint">新代码优先使用 <a href="#">--muyu-*</a> 语义变量，保持 Light / Dark 一致。</p>
+        </div>
+        <div class="comp-card">
+          <p class="comp-label">排版样例</p>
+          <div class="type-sample">
+            <p class="t-eyebrow">ROOT DEEP · FLY FAR</p>
+            <h4>木有根，羽有翼。</h4>
+            <p>一个记录成长、探索、思考与创造的个人空间。从软件到硬件，从代码到现实。</p>
+            <div class="quote">“既要扎根大地，也要仰望星空。”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>品牌原则 / Principles</h2>
+        <p class="sub">视觉与内容决策的统一依据</p>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <div class="icon">木</div>
+          <h3>扎根 Root</h3>
+          <p>保持独立思考，建立自己的知识体系，在实践中积累经验。</p>
+        </div>
+        <div class="principle">
+          <div class="icon">羽</div>
+          <h3>探索 Wing</h3>
+          <p>不被单一领域限制，保持好奇心，勇于尝试未知的远方。</p>
+        </div>
+        <div class="principle">
+          <div class="icon">简</div>
+          <h3>克制 Simple</h3>
+          <p>低饱和、少装饰、重留白。让内容成为主角，视觉服务阅读。</p>
+        </div>
+        <div class="principle">
+          <div class="icon">恒</div>
+          <h3>长期 Long-term</h3>
+          <p>持续学习、持续创造。不急于定义边界，用作品留下成长轨迹。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <strong>说明：</strong>本预览用于展示木羽（MUYU / RXTED）品牌的默认色彩与基础视觉方向。颜色/变量技术规范以 <code>docs/BRAND-COLORS.md</code> 为准；品牌叙事与内容规范以 <code>docs/木羽·RXTED品牌与内容规范.md</code> 为准。
+    </div>
+  </div>
+</body>
+</html>
