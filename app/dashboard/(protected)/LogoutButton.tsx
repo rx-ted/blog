@@ -2,12 +2,14 @@
 
 import { useRouter } from 'next/navigation'
 import { LogOut } from 'lucide-react'
+import { markAdminLoggedOut } from '@/lib/admin-session-client'
 
 export function LogoutButton() {
   const router = useRouter()
 
   const handleLogout = async () => {
-    await fetch('/api/admin/logout', { method: 'POST' })
+    await fetch('/api/admin/logout', { method: 'POST' }).catch(() => {})
+    markAdminLoggedOut()
     router.push('/dashboard/login')
     router.refresh()
   }

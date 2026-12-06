@@ -105,6 +105,24 @@ export async function refreshAdminSession() {
   await loadAdminSession(true)
 }
 
+export function markAdminLoggedOut() {
+  snapshot = {
+    authenticated: false,
+    checked: true,
+  }
+  setAdminSessionHint(false)
+  emitChange()
+}
+
+export function markAdminLoggedIn() {
+  snapshot = {
+    authenticated: true,
+    checked: true,
+  }
+  setAdminSessionHint(true)
+  emitChange()
+}
+
 export function useAdminSession() {
   const state = useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
 

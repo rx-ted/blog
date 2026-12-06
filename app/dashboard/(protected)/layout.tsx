@@ -35,7 +35,7 @@ export default async function AdminProtectedLayout({
                 fontWeight: 500,
               }}
             >
-              木羽博客
+              博客
             </Link>
             <span className="text-[var(--editor-line)] hidden sm:inline">
               /

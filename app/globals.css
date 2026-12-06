@@ -56,7 +56,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-color-mode="light"]) {
     --background: #0f1115;
     --foreground: #e8ecf3;
     --editor-app-bg: #0f1115;
@@ -82,6 +82,33 @@
     --article-quote-nested-border: #d38b68;
     --article-quote-nested-bg: rgba(240, 160, 124, 0.12);
   }
+}
+
+:root[data-color-mode="dark"] {
+  --background: #0f1115;
+  --foreground: #e8ecf3;
+  --editor-app-bg: #0f1115;
+  --editor-panel: #151a23;
+  --editor-soft: #1c2230;
+  --editor-line: #2a3243;
+  --editor-ink: #e8ecf3;
+  --editor-muted: #a5b0c5;
+  --editor-accent: #e08a67;
+  --editor-accent-ink: #151a23;
+  --editor-link: #f0a07c;
+  --editor-code-bg: #121722;
+  --editor-code-border: #2a3243;
+  --editor-quote-bg: #151a23;
+  --editor-selection: rgba(166, 190, 255, 0.35);
+  --stone-gray: #8f9ab0;
+  --border-warm: #2a3243;
+  --coral: #e08a67;
+  --article-heading: #f1f5fc;
+  --article-body: #cbd5e6;
+  --article-quote: #b5c1d8;
+  --article-quote-border: #f0a07c;
+  --article-quote-nested-border: #d38b68;
+  --article-quote-nested-bg: rgba(240, 160, 124, 0.12);
 }
 
 html {
@@ -1869,7 +1896,7 @@ textarea:focus {
 }
 
 @media (prefers-color-scheme: dark) {
-  [data-theme="bluegray"] {
+  :root:not([data-color-mode="light"]) [data-theme="bluegray"] {
     --background: #15191d;
     --foreground: #e7eaee;
     --editor-app-bg: #15191d;
@@ -1899,6 +1926,35 @@ textarea:focus {
   }
 }
 
+:root[data-color-mode="dark"] [data-theme="bluegray"] {
+  --background: #15191d;
+  --foreground: #e7eaee;
+  --editor-app-bg: #15191d;
+  --editor-panel: #1d2329;
+  --editor-soft: #262d35;
+  --editor-line: #36404a;
+  --editor-ink: #e7eaee;
+  --editor-muted: #aab4bf;
+  --editor-accent: #8cb6ca;
+  --editor-accent-ink: #15191d;
+  --editor-link: #9cc4d8;
+  --editor-code-bg: #12171b;
+  --editor-code-border: #36404a;
+  --editor-quote-bg: #1d2329;
+  --editor-selection: rgba(140, 182, 202, 0.2);
+  --stone-gray: #8f9aa5;
+  --border-warm: #36404a;
+  --logo-font:
+    ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB",
+    sans-serif;
+  --article-heading: #edf1f5;
+  --article-body: #cfd8e1;
+  --article-quote: #b3bfca;
+  --article-quote-border: #8cb6ca;
+  --article-quote-nested-border: #6f93a8;
+  --article-quote-nested-bg: rgba(140, 182, 202, 0.08);
+}
+
 /* ── 蓝灰素简主题：文章内容适配 ── */
 [data-theme="bluegray"] :is(.novel-prose, .rich-content) h1,
 [data-theme="bluegray"] :is(.novel-prose, .rich-content) h2,
@@ -1916,10 +1972,15 @@ textarea:focus {
 }
 
 @media (prefers-color-scheme: dark) {
-  [data-theme="bluegray"] .search-panel {
+  :root:not([data-color-mode="light"]) [data-theme="bluegray"] .search-panel {
     background: var(--editor-panel) !important;
     border-color: var(--editor-line) !important;
   }
+}
+
+:root[data-color-mode="dark"] [data-theme="bluegray"] .search-panel {
+  background: var(--editor-panel) !important;
+  border-color: var(--editor-line) !important;
 }
 
 /* ── 杂志编辑主题：文章内容适配 ── */

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Suspense, useState, type FormEvent } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { markAdminLoggedIn } from '@/lib/admin-session-client'
 import { resolveLoginRedirect } from '@/lib/login-redirect'
 
 function AdminLoginForm() {
@@ -31,6 +32,7 @@ function AdminLoginForm() {
       } | null
 
       if (res.ok) {
+        markAdminLoggedIn()
         // 安全检查：只允许跳转到本站路径或白名单站点（www.19981204.xyz 的随想发布入口）
         const target = resolveLoginRedirect(searchParams.get('redirect_to'))
         if (target.startsWith('/')) {

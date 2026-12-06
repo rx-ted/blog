@@ -1,14 +1,6 @@
 'use client'
 
-import type { Theme } from '@/components/HomeClient'
-
-const THEMES: { id: Theme; label: string; short: string }[] = [
-  { id: 'default', label: '默认', short: '0' },
-  { id: 'refined', label: '精致极简', short: 'A' },
-  { id: 'editorial', label: '杂志编辑', short: 'B' },
-  { id: 'terminal', label: 'AI 终端', short: 'C' },
-  { id: 'bluegray', label: '蓝灰素简', short: 'D' },
-]
+import { THEME_OPTIONS, type Theme } from '@/lib/appearance'
 
 interface ThemeSwitcherProps {
   theme: Theme
@@ -36,8 +28,9 @@ export function ThemeSwitcher({ theme, onThemeChange }: ThemeSwitcherProps) {
         userSelect: 'none',
       }}
     >
-      {THEMES.map((t) => {
+      {THEME_OPTIONS.map((t, index) => {
         const active = theme === t.id
+        const short = index === 0 ? '0' : String.fromCharCode(64 + index)
         return (
           <button
             key={t.id}
@@ -74,7 +67,7 @@ export function ThemeSwitcher({ theme, onThemeChange }: ThemeSwitcherProps) {
                 letterSpacing: '0.04em',
               }}
             >
-              {t.short}
+              {short}
             </span>
             {t.label}
           </button>

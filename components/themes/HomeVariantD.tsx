@@ -168,7 +168,7 @@ export function HomeVariantD({
                       >
                         {post.title}
                       </h2>
-                      {post.excerpt && (
+                      {post.description && (
                         <p
                           style={{
                             margin: '10px 0 0',
@@ -178,7 +178,7 @@ export function HomeVariantD({
                             maxWidth: 640,
                           }}
                         >
-                          {post.excerpt}
+                          {post.description}
                         </p>
                       )}
                     </div>

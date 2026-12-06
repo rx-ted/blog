@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect, useSyncExternalStore } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { ColorModeSwitcher } from '@/components/ColorModeSwitcher'
+import { LanguageSwitcher } from '@/components/LanguageSwitcher'
 import {
   getClientThemePreference,
   subscribeToThemeChange,
@@ -50,7 +52,6 @@ export function ThemeDropdown({
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
-  // Click outside to close
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
@@ -59,18 +60,23 @@ export function ThemeDropdown({
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  const handleChange = (t: Theme) => {
-    setOpen(false)
+  const handleThemeChange = (t: Theme) => {
     localStorage.setItem(THEME_STORAGE_KEY, t)
-    // Update data-theme on <html>
     if (t === 'default') {
       document.documentElement.removeAttribute('data-theme')
     } else {
       document.documentElement.setAttribute('data-theme', t)
     }
-    // Notify other listeners (HomeClient for layout switching)
     dispatchThemeChange(t)
     onThemeChange?.(t)
+  }
+
+  const sectionLabelStyle: React.CSSProperties = {
+    padding: '8px 10px 4px',
+    fontSize: 11,
+    fontWeight: 600,
+    color: 'var(--editor-muted)',
+    letterSpacing: '0.04em',
   }
 
   return (
@@ -99,7 +105,7 @@ export function ThemeDropdown({
           ...buttonStyle,
         }}
       >
-        主题
+        外观
         <ChevronDown
           style={{
             width: 13,
@@ -115,59 +121,88 @@ export function ThemeDropdown({
           style={{
             position: inlineMenu ? 'static' : 'absolute',
             top: inlineMenu ? undefined : 'calc(100% + 8px)',
-            left: inlineMenu ? undefined : 0,
-            minWidth: inlineMenu ? '100%' : 120,
+            right: inlineMenu ? undefined : 0,
+            left: inlineMenu ? undefined : 'auto',
+            minWidth: inlineMenu ? '100%' : 220,
             width: inlineMenu ? '100%' : undefined,
-            marginTop: inlineMenu ? 10 : undefined,
-            borderRadius: 8,
-            border: '1px solid var(--editor-line)',
-            background: 'var(--background)',
+            marginTop: inlineMenu ? 8 : undefined,
+            maxHeight: inlineMenu ? undefined : 'min(70vh, 420px)',
+            overflowY: inlineMenu ? undefined : 'auto',
+            overscrollBehavior: inlineMenu ? undefined : 'contain',
+            borderRadius: inlineMenu ? 0 : 10,
+            border: inlineMenu ? 'none' : '1px solid var(--editor-line)',
+            background: inlineMenu ? 'transparent' : 'var(--background)',
             boxShadow: inlineMenu ? 'none' : '0 8px 24px rgba(0,0,0,0.12)',
-            padding: '4px',
+            padding: inlineMenu ? '4px 0 0' : '6px',
             zIndex: 50,
             ...dropdownStyle,
           }}
         >
-          {THEME_OPTIONS.map((t) => {
-            const active = theme === t.id
-            return (
-              <button
-                key={t.id}
-                onClick={() => handleChange(t.id)}
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  textAlign: 'left',
-                  padding: '7px 12px',
-                  borderRadius: 5,
-                  border: 'none',
-                  background: active ? 'var(--editor-accent)' : 'transparent',
-                  color: active
-                    ? 'var(--editor-accent-ink)'
-                    : 'var(--editor-ink)',
-                  cursor: 'pointer',
-                  font: 'inherit',
-                  fontSize: 13,
-                  fontWeight: active ? 600 : 400,
-                  transition: 'background .12s',
-                  ...itemStyle,
-                  ...(active ? activeItemStyle : {}),
-                }}
-                onMouseEnter={(e) => {
-                  if (!active)
-                    (e.currentTarget as HTMLButtonElement).style.background =
-                      'var(--editor-panel)'
-                }}
-                onMouseLeave={(e) => {
-                  if (!active)
-                    (e.currentTarget as HTMLButtonElement).style.background =
-                      'transparent'
-                }}
-              >
-                {t.label}
-              </button>
-            )
-          })}
+          <div style={sectionLabelStyle}>主题</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            {THEME_OPTIONS.map((t) => {
+              const active = theme === t.id
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => handleThemeChange(t.id)}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    textAlign: 'left',
+                    padding: '7px 10px',
+                    borderRadius: 6,
+                    border: 'none',
+                    background: active ? 'var(--editor-accent)' : 'transparent',
+                    color: active
+                      ? 'var(--editor-accent-ink)'
+                      : 'var(--editor-ink)',
+                    cursor: 'pointer',
+                    font: 'inherit',
+                    fontSize: 13,
+                    fontWeight: active ? 600 : 400,
+                    transition: 'background .12s',
+                    ...itemStyle,
+                    ...(active ? activeItemStyle : {}),
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!active)
+                      (e.currentTarget as HTMLButtonElement).style.background =
+                        'var(--editor-panel)'
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!active)
+                      (e.currentTarget as HTMLButtonElement).style.background =
+                        'transparent'
+                  }}
+                >
+                  {t.label}
+                </button>
+              )
+            })}
+          </div>
+
+          <div
+            style={{
+              height: 1,
+              background: 'var(--editor-line)',
+              margin: '8px 4px',
+            }}
+          />
+
+          <div style={sectionLabelStyle}>外观模式</div>
+          <div style={{ padding: '4px 4px 6px' }}>
+            <ColorModeSwitcher
+              style={{ width: '100%', justifyContent: 'space-between' }}
+            />
+          </div>
+
+          <div style={sectionLabelStyle}>语言</div>
+          <div style={{ padding: '4px 4px 4px' }}>
+            <LanguageSwitcher
+              style={{ width: '100%', justifyContent: 'space-between' }}
+            />
+          </div>
         </div>
       )}
     </div>

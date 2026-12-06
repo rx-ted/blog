@@ -6,7 +6,11 @@ import { GlobalShortcuts } from '@/components/GlobalShortcuts'
 import { ToastProvider } from '@/components/Toast'
 import { CustomJsInjector } from '@/components/CustomJsInjector'
 import {
+  COLOR_MODE_OPTIONS,
+  COLOR_MODE_STORAGE_KEY,
   FONT_CONFIG,
+  LOCALE_OPTIONS,
+  LOCALE_STORAGE_KEY,
   THEME_OPTIONS,
   THEME_STORAGE_KEY,
   normalizeTheme,
@@ -150,6 +154,8 @@ export default async function RootLayout({
 
   const font = FONT_CONFIG[bodyFont]
   const validThemes = THEME_OPTIONS.map((theme) => theme.id)
+  const validColorModes = COLOR_MODE_OPTIONS.map((mode) => mode.id)
+  const validLocales = LOCALE_OPTIONS.map((locale) => locale.id)
 
   const appearanceApplyScript = `
 (function(){
@@ -157,9 +163,19 @@ export default async function RootLayout({
   var k = "${bodyFont || ''}";
   var defaultTheme = "${defaultTheme}";
   var themeStorageKey = "${THEME_STORAGE_KEY}";
+  var colorModeStorageKey = "${COLOR_MODE_STORAGE_KEY}";
+  var localeStorageKey = "${LOCALE_STORAGE_KEY}";
   var validThemes = ${JSON.stringify(validThemes)};
+  var validColorModes = ${JSON.stringify(validColorModes)};
+  var validLocales = ${JSON.stringify(validLocales)};
   function isTheme(value) {
     return validThemes.indexOf(value) !== -1;
+  }
+  function isColorMode(value) {
+    return validColorModes.indexOf(value) !== -1;
+  }
+  function isLocale(value) {
+    return validLocales.indexOf(value) !== -1;
   }
   function applyFont(key) {
     var c = f[key];
@@ -184,11 +200,27 @@ export default async function RootLayout({
       document.documentElement.removeAttribute('data-theme');
     }
   }
+  function applyColorMode(mode) {
+    if (isColorMode(mode) && mode !== 'system') {
+      document.documentElement.setAttribute('data-color-mode', mode);
+    } else {
+      document.documentElement.removeAttribute('data-color-mode');
+    }
+  }
+  function applyLocale(locale) {
+    if (!isLocale(locale)) return;
+    document.documentElement.setAttribute('data-locale', locale);
+    document.documentElement.setAttribute('lang', locale === 'zh-CN' ? 'zh-CN' : 'en');
+  }
   applyFont(k);
   applyTheme(defaultTheme);
   try {
     var savedTheme = window.localStorage.getItem(themeStorageKey);
     if (isTheme(savedTheme)) applyTheme(savedTheme);
+    var savedColorMode = window.localStorage.getItem(colorModeStorageKey);
+    if (isColorMode(savedColorMode)) applyColorMode(savedColorMode);
+    var savedLocale = window.localStorage.getItem(localeStorageKey);
+    if (isLocale(savedLocale)) applyLocale(savedLocale);
   } catch (e) {}
 })();
 `

@@ -178,7 +178,7 @@ export function HomeVariantB({
               color: FG,
             }}
           >
-            木羽<span style={{ color: ACCENT }}>·</span>博客
+            Blog<span style={{ color: ACCENT }}>.</span>
           </h1>
         </Link>
         <div

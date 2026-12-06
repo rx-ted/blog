@@ -225,7 +225,7 @@ export function HomeVariantC({
             }}
           >
             {`  ┌────────────────────────────────────┐
-  │  QIAOMU BLOG  ·  木羽博客          │
+  │  QIAOMU BLOG  ·  Blog               │
   │  ~/posts  —  reading the future     │
   └────────────────────────────────────┘`}
           </div>
@@ -240,7 +240,7 @@ export function HomeVariantC({
             }}
           >
             <span style={{ color: ACCENT2 }}>&gt;</span>
-            <span style={{ color: FG }}>木羽博客</span>
+            <span style={{ color: FG }}>Blog</span>
             <span style={{ color: MUTED }}>{'//'}</span>
             <span style={{ color: MUTED }}>
               {typed}
