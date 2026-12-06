@@ -44,6 +44,7 @@ package-lock.json
 next-env.d.ts
 .gstack/
 .wrangler/
+.cache/
 skills/
 wrangler.local.toml
 wrangler.local.jsonc
