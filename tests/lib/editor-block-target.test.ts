@@ -1,6 +1,6 @@
 import { Schema } from '@tiptap/pm/model'
 import { describe, expect, it } from 'vitest'
-import { getTopLevelTargetFromDoc } from '@/lib/editor-block-target'
+import { getTopLevelTargetFromDoc } from '@/features/editor/lib/editor-block-target'
 
 const schema = new Schema({
   nodes: {

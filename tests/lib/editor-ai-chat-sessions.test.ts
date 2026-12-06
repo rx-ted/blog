@@ -5,7 +5,7 @@ import {
   isDraftEditorAiDocumentKey,
   mergeToolCallIds,
   normalizeEditorAiDocumentKey,
-} from '@/lib/editor-ai-chat-sessions'
+} from '@/features/editor/lib/editor-ai-chat-sessions'
 
 describe('editor ai chat sessions', () => {
   it('builds article-scoped storage keys', () => {

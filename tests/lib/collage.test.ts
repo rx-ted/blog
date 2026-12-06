@@ -29,12 +29,12 @@ import {
   type ImageItem,
   type IconItem,
   type TextItem,
-} from '@/lib/collage'
+} from '@/features/media/collage'
 import {
   COLLAGE_ICON_LIBRARY,
   MAX_RECENT_COLLAGE_ICONS,
   searchCollageIcons,
-} from '@/lib/collage-icons'
+} from '@/features/media/collage-icons'
 
 const arrow: ArrowItem = {
   id: 'arrow-1',

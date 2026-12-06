@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   isValidUnsplashDownloadLocation,
   mapUnsplashPhotoToLibraryItem,
-} from '@/lib/unsplash'
+} from '@/features/media/unsplash'
 
 describe('unsplash helpers', () => {
   it('maps Unsplash photos into collage library items without exposing API config', () => {

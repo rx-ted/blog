@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { draftUrl } from '@/lib/external-publish'
+import { draftUrl } from '@/features/publishing/external-publish'
 
 describe('draft receipt links', () => {
   it('accepts only HTTPS URLs for the selected platform', () => {
@@ -27,7 +27,7 @@ import {
   normalizePublishEmbeds,
   prepareExternalArticle,
   requestPublishExtension,
-} from '@/lib/external-publish'
+} from '@/features/publishing/external-publish'
 const domino = createRequire(import.meta.url)('@mixmark-io/domino') as {
   createWindow: (html: string) => { document: Document }
 }

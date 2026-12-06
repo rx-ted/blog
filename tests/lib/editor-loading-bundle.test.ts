@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { build } from 'esbuild'
+import { fileURLToPath } from 'node:url'
 
 // Inspect the real bundler graph: dynamic feature imports are deliberately excluded.
 // This catches transitive imports through shared controls, not just the editor source.
 describe('editor startup bundle', () => {
-  it.each(['components/NovelEditor.tsx', 'components/InlineArticleEditor.tsx'])(
+  it.each([
+    'src/features/editor/components/NovelEditor.tsx',
+    'src/features/editor/components/InlineArticleEditor.tsx',
+  ])(
     '%s keeps optional dependencies off the writing path',
     async (entryPoint) => {
       const { metafile } = await build({
@@ -16,7 +20,7 @@ describe('editor startup bundle', () => {
         write: false,
         outdir: '.bundle-test',
         metafile: true,
-        alias: { '@': process.cwd() },
+        alias: { '@': fileURLToPath(new URL('../../src/', import.meta.url)) },
         loader: { '.css': 'empty' },
         external: ['next/*', 'react', 'react-dom', 'react/jsx-runtime'],
       })

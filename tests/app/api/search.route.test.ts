@@ -5,11 +5,11 @@ const mocks = vi.hoisted(() => ({
   searchPostsWithStrategy: vi.fn(),
 }))
 
-vi.mock('@/lib/cloudflare', () => ({
+vi.mock('@/server/cloudflare/env', () => ({
   getAppCloudflareEnv: mocks.getAppCloudflareEnv,
 }))
 
-vi.mock('@/lib/related-content', () => ({
+vi.mock('@/features/search/services/related-content.service', () => ({
   searchPostsWithStrategy: mocks.searchPostsWithStrategy,
 }))
 

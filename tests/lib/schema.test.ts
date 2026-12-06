@@ -21,7 +21,7 @@ function createSchemaDb() {
 describe('ensureSchema', () => {
   it('shares one schema initialization across concurrent callers', async () => {
     vi.resetModules()
-    const { ensureSchema } = await import('@/lib/repositories/schema')
+    const { ensureSchema } = await import('@/server/database/connection')
     const { db, runs } = createSchemaDb()
 
     await Promise.all([ensureSchema(db), ensureSchema(db), ensureSchema(db)])

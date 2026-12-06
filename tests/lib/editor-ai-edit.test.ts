@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   buildEditorTextIndex,
   resolveExactTextRangeInDoc,
-} from '@/lib/editor-ai-edit'
+} from '@/features/editor/lib/editor-ai-edit'
 
 const schema = new Schema({
   nodes: {

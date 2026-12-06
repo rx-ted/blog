@@ -8,18 +8,18 @@ const mocks = vi.hoisted(() => ({
   resolveAiConfigSecret: vi.fn(),
 }))
 
-vi.mock('@/lib/admin-auth', () => ({
+vi.mock('@/features/auth/server', () => ({
   authenticateRequest: mocks.authenticateRequest,
 }))
 
-vi.mock('@/lib/cloudflare', () => ({
+vi.mock('@/server/cloudflare/env', () => ({
   getAppCloudflareEnv: mocks.getAppCloudflareEnv,
 }))
 
-vi.mock('@/lib/ai-provider-profiles', async () => {
+vi.mock('@/features/ai/config/ai-provider-profiles', async () => {
   const actual = await vi.importActual<
-    typeof import('@/lib/ai-provider-profiles')
-  >('@/lib/ai-provider-profiles')
+    typeof import('@/features/ai/config/ai-provider-profiles')
+  >('@/features/ai/config/ai-provider-profiles')
   return {
     ...actual,
     decryptApiKey: mocks.decryptApiKey,

@@ -5,8 +5,8 @@ import {
   consumeBackgroundJobBatch,
   type BackgroundJob,
   type BackgroundJobEnv,
-} from './lib/background-jobs'
-import { respondWithPublicEdgeCache } from './lib/edge-response-cache'
+} from './src/features/posts/services/background-jobs.service'
+import { respondWithPublicEdgeCache } from './src/server/cache/edge-response-cache'
 
 interface QueueMessage<T> {
   body: T

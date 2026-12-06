@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { explainWechatPublishError } from '@/lib/wechat-publish-errors'
+import { explainWechatPublishError } from '@/features/publishing/wechat/wechat-publish-errors'
 
 describe('wechat publish errors', () => {
   it('maps WeChat description limit errors to actionable copy', () => {

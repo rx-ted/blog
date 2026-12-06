@@ -9,17 +9,17 @@ const mocks = vi.hoisted(() => ({
   cookies: vi.fn(),
 }))
 
-vi.mock('@/lib/db', () => ({
+vi.mock('@/features/settings/server', () => ({
   getSetting: mocks.getSetting,
   setSetting: mocks.setSetting,
 }))
 
-vi.mock('@/lib/admin-auth', () => ({
+vi.mock('@/features/auth/server', () => ({
   COOKIE_NAME: 'qmblog_admin',
   isAdminAuthenticated: mocks.isAdminAuthenticated,
 }))
 
-vi.mock('@/lib/server/route-helpers', () => ({
+vi.mock('@/server/http/route-helpers', () => ({
   getRouteEnvWithDb: mocks.getRouteEnvWithDb,
   jsonError: (message: string, status = 500) =>
     Response.json({ error: message }, { status }),

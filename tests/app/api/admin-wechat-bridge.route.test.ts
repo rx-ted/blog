@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   saveWechatBridgeConfig: vi.fn(),
 }))
 
-vi.mock('@/lib/server/route-helpers', () => ({
+vi.mock('@/server/http/route-helpers', () => ({
   ensureAuthenticatedRequest: mocks.ensureAuthenticatedRequest,
   getRouteEnvWithDb: mocks.getRouteEnvWithDb,
   jsonError: (message: string, status = 500) =>
@@ -17,7 +17,7 @@ vi.mock('@/lib/server/route-helpers', () => ({
   parseJsonBody: mocks.parseJsonBody,
 }))
 
-vi.mock('@/lib/wechat-bridge-config', () => ({
+vi.mock('@/features/publishing/wechat/wechat-bridge-config', () => ({
   getWechatBridgePublicConfig: mocks.getWechatBridgePublicConfig,
   saveWechatBridgeConfig: mocks.saveWechatBridgeConfig,
 }))

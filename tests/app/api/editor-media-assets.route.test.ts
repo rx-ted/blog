@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   listMediaAssets: vi.fn(),
 }))
 
-vi.mock('@/lib/server/route-helpers', () => ({
+vi.mock('@/server/http/route-helpers', () => ({
   ensureAuthenticatedRequest: mocks.ensureAuthenticatedRequest,
   getRouteEnvWithDb: mocks.getRouteEnvWithDb,
   jsonError: (message: string, status = 500) =>
@@ -19,7 +19,7 @@ vi.mock('@/lib/server/route-helpers', () => ({
   parseJsonBody: mocks.parseJsonBody,
 }))
 
-vi.mock('@/lib/repositories/media-assets', () => ({
+vi.mock('@/features/media/server', () => ({
   getMediaAssetByUrl: mocks.getMediaAssetByUrl,
   linkMediaAssetToArticle: mocks.linkMediaAssetToArticle,
   listMediaAssets: mocks.listMediaAssets,

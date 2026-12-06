@@ -5,8 +5,8 @@ import {
   buildWechatExportCss,
   normalizeWechatExportHtml,
   type WechatExportStyleTokens,
-} from '@/lib/wechat-export-style'
-import { WECHAT_EXPORT_BUILTIN_THEMES } from '@/lib/wechat-themes'
+} from '@/features/publishing/wechat/wechat-export-style'
+import { WECHAT_EXPORT_BUILTIN_THEMES } from '@/features/publishing/wechat/wechat-themes'
 
 const TOKENS: WechatExportStyleTokens = {
   background: '#f5f4ed',

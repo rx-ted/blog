@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { renderRubyAnnotationHtml } from '@/lib/ruby-render'
+import { renderRubyAnnotationHtml } from '@/features/posts/ruby-render'
 
 describe('ruby render helpers', () => {
   it('renders doocs-style brace ruby annotations', () => {

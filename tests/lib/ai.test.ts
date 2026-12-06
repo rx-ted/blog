@@ -16,7 +16,7 @@ vi.mock('openai', () => ({
   },
 }))
 
-import { transformEditorSelectionStream } from '@/lib/ai'
+import { transformEditorSelectionStream } from '@/features/ai/services/ai-runtime'
 
 function buildStream(
   chunks: Array<{

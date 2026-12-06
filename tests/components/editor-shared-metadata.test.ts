@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createEmptyDraftMetaState } from '@/components/editor/shared/hooks/useEditorMetadata'
+import { createEmptyDraftMetaState } from '@/features/editor/components/shared/hooks/useEditorMetadata'
 
 describe('createEmptyDraftMetaState', () => {
   it('returns empty defaults when no initial data is provided', () => {

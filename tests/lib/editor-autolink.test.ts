@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import {
   createEditorAutolinkPlugin,
   findEditorAutolinks,
-} from '@/lib/editor-autolink'
+} from '@/features/editor/lib/editor-autolink'
 
 const schema = new Schema({
   nodes: {

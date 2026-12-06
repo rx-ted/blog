@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   getBlockingWechatPublishChecks,
   inspectWechatPublishInput,
-} from '@/lib/wechat-publish-inspect'
+} from '@/features/publishing/wechat/wechat-publish-inspect'
 
 describe('wechat publish inspect', () => {
   it('returns machine-readable checks and readiness', () => {

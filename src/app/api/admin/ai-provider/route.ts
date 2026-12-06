@@ -1,0 +1,6 @@
+export {
+  GET,
+  PUT,
+  POST,
+  DELETE,
+} from '@/features/ai/services/ai-provider-admin-api.service'

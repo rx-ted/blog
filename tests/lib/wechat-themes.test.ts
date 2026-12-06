@@ -3,7 +3,7 @@ import {
   WECHAT_EXPORT_BUILTIN_THEMES,
   resolveWechatExportThemeConfig,
   serializeWechatExportThemeConfig,
-} from '@/lib/wechat-themes'
+} from '@/features/publishing/wechat/wechat-themes'
 
 describe('wechat export themes', () => {
   it('keeps builtin themes and accepts custom themes from settings', () => {

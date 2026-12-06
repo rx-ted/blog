@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extractFilesFromClipboard } from '@/lib/editor-ui'
+import { extractFilesFromClipboard } from '@/features/editor/lib/editor-ui'
 
 function createFile(name: string, type: string, content = 'test') {
   return new File([content], name, {

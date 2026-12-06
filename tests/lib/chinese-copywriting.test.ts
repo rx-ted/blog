@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatChineseCopywritingText } from '@/lib/chinese-copywriting'
+import { formatChineseCopywritingText } from '@/features/posts/chinese-copywriting'
 
 describe('Chinese copywriting formatter', () => {
   it('adds spacing between Chinese, English, numbers, and percent signs', () => {

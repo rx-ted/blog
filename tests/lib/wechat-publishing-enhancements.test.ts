@@ -3,7 +3,7 @@ import { DOMParser } from 'linkedom'
 import {
   normalizeWechatExternalLinkFootnotes,
   normalizeWechatVideoPlaceholders,
-} from '@/lib/wechat-publishing-enhancements'
+} from '@/features/publishing/wechat/wechat-publishing-enhancements'
 
 const originalDocument = globalThis.Document
 const originalNode = globalThis.Node

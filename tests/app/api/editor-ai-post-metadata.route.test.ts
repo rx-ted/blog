@@ -8,15 +8,15 @@ const mocks = vi.hoisted(() => ({
   generatePostCover: vi.fn(),
 }))
 
-vi.mock('@/lib/admin-auth', () => ({
+vi.mock('@/features/auth/server', () => ({
   authenticateRequest: mocks.authenticateRequest,
 }))
 
-vi.mock('@/lib/cloudflare', () => ({
+vi.mock('@/server/cloudflare/env', () => ({
   getAppCloudflareEnv: mocks.getAppCloudflareEnv,
 }))
 
-vi.mock('@/lib/ai-post-generators', () => ({
+vi.mock('@/features/ai/services/ai-post-generators.service', () => ({
   ensureAiPostGeneratorInfrastructure:
     mocks.ensureAiPostGeneratorInfrastructure,
   generatePostMetadata: mocks.generatePostMetadata,

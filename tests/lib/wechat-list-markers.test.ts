@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   formatWechatOrderedListMarker,
   getWechatUnorderedListMarker,
-} from '@/lib/wechat-list-markers'
+} from '@/features/publishing/wechat/wechat-list-markers'
 
 describe('wechat list markers', () => {
   it('formats unordered markers by nesting depth', () => {

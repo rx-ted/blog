@@ -6,22 +6,22 @@ import {
 } from '@tiptap/pm/state'
 import { Schema } from '@tiptap/pm/model'
 import { describe, expect, it } from 'vitest'
-import { shouldShowEditorBubble } from '@/lib/editor-bubble'
-import { editorLinkInclusive } from '@/lib/editor-link-config'
+import { shouldShowEditorBubble } from '@/features/editor/lib/editor-bubble'
+import { editorLinkInclusive } from '@/features/editor/lib/editor-link-config'
 import {
   createDefaultTableContent,
   hasMarkdownTable,
   normalizeUrl,
-} from '@/lib/editor-utils'
+} from '@/features/editor/lib/editor-utils'
 import {
   isImeCompositionKeyEvent,
   shouldRunEditorCommandNavigation,
-} from '@/lib/editor-keyboard'
+} from '@/features/editor/lib/editor-keyboard'
 import {
   createWechatBadgeGroupContent,
   createWechatCalloutContent,
   createWechatInfoGridContent,
-} from '@/lib/editor/nodes/wechat/wechat-editor-nodes'
+} from '@/features/editor/core/nodes/wechat/wechat-editor-nodes'
 
 describe('editor-extensions helpers', () => {
   it('creates a default table with header row and paragraph cells', () => {

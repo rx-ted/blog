@@ -10,7 +10,7 @@ import {
   removeUploadPlaceholder,
   replaceImageNodeAtPosition,
   uploadEditorFile,
-} from '@/lib/editor-file-upload'
+} from '@/features/editor/lib/editor-file-upload'
 
 function createFile(name: string, type: string, content = 'test') {
   return new File([content], name, {

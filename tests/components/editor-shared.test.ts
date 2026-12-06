@@ -8,7 +8,7 @@ import {
   findSectionInsertPosition,
   normalizeSectionTitle,
   relativeTime,
-} from '@/components/editor/shared'
+} from '@/features/editor/components/shared'
 
 describe('editor shared helpers', () => {
   it('provides stable editor constants', () => {

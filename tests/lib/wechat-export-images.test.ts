@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { rewriteWechatExportImageUrl } from '@/lib/wechat-export-images'
+import { rewriteWechatExportImageUrl } from '@/features/publishing/wechat/wechat-export-images'
 
 describe('wechat export image helpers', () => {
   it('rewrites stored article images to WeChat-friendly JPEG variants', () => {

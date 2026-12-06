@@ -13,20 +13,20 @@ const mocks = vi.hoisted(() => ({
   waitUntil: vi.fn(),
 }))
 
-vi.mock('@/lib/admin-auth', () => ({
+vi.mock('@/features/auth/server', () => ({
   authenticateRequest: mocks.authenticateRequest,
 }))
-vi.mock('@/lib/cloudflare', () => ({
+vi.mock('@/server/cloudflare/env', () => ({
   getAppCloudflareContext: mocks.getAppCloudflareContext,
   getAppCloudflareEnv: async () => (await mocks.getAppCloudflareContext()).env,
 }))
-vi.mock('@/lib/server/www-rebuild', () => ({
+vi.mock('@/server/http/www-rebuild', () => ({
   triggerWwwRebuild: mocks.triggerWwwRebuild,
 }))
-vi.mock('@/lib/repositories/memos', async () => {
+vi.mock('@/features/memos/server', async () => {
   const actual = await vi.importActual<
-    typeof import('@/lib/repositories/memos')
-  >('@/lib/repositories/memos')
+    typeof import('@/features/memos/server')
+  >('@/features/memos/server')
   return {
     ...actual,
     listMemos: mocks.listMemos,

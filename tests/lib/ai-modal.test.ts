@@ -3,7 +3,7 @@ import {
   buildDocumentContextText,
   createHistoryStorageKey,
   extractTitleCandidate,
-} from '@/lib/ai-modal'
+} from '@/features/ai/components/ai-modal'
 
 describe('ai-modal helpers', () => {
   it('builds document context text and truncates very long document bodies', () => {

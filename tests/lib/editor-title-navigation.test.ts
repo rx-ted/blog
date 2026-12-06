@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   focusEditorDocumentStart,
   isTextareaSelectionAtEnd,
-} from '@/lib/editor-title-navigation'
+} from '@/features/editor/lib/editor-title-navigation'
 
 describe('editor title navigation', () => {
   it('detects a collapsed selection at the title end', () => {

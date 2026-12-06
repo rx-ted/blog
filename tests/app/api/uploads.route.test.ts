@@ -8,11 +8,11 @@ const mocks = vi.hoisted(() => ({
   linkMediaAssetToArticle: vi.fn(),
 }))
 
-vi.mock('@/lib/cloudflare', () => ({
+vi.mock('@/server/cloudflare/env', () => ({
   getAppCloudflareEnv: mocks.getAppCloudflareEnv,
 }))
 
-vi.mock('@/lib/admin-auth', () => ({
+vi.mock('@/features/auth/server', () => ({
   authenticateRequest: mocks.authenticateRequest,
 }))
 
@@ -20,7 +20,7 @@ vi.mock('nanoid', () => ({
   nanoid: mocks.nanoid,
 }))
 
-vi.mock('@/lib/repositories/media-assets', () => ({
+vi.mock('@/features/media/repositories/media-assets.repository', () => ({
   upsertMediaAsset: mocks.upsertMediaAsset,
   linkMediaAssetToArticle: mocks.linkMediaAssetToArticle,
 }))

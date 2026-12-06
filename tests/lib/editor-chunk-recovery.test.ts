@@ -3,7 +3,7 @@ import {
   getFailedEditorChunk,
   recoverEditorChunk,
   resetEditorChunkRecovery,
-} from '@/lib/editor-chunk-recovery'
+} from '@/features/editor/lib/editor-chunk-recovery'
 
 const path = '/_next/static/chunks/editor-core.js'
 const chunkError = Object.assign(

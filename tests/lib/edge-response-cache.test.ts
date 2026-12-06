@@ -4,7 +4,7 @@ import {
   isPublicEdgeCacheableRequest,
   isPublicEdgeCacheableResponse,
   respondWithPublicEdgeCache,
-} from '@/lib/edge-response-cache'
+} from '@/server/cache/edge-response-cache'
 
 function request(path: string, init?: RequestInit) {
   return new Request(`https://blog.19981204.xyz${path}`, init)

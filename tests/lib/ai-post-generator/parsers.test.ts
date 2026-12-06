@@ -4,7 +4,7 @@ import {
   normalizeGeneratedSlug,
   normalizeSummary,
   parseJsonValue,
-} from '@/lib/ai-post-generator/parsers'
+} from '@/features/ai/ai-post-generator/parsers'
 
 describe('ai-post-generator/parsers', () => {
   it('parses fenced json payloads', () => {

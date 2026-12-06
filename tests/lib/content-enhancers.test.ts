@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getWechatMermaidConfig } from '@/lib/content-enhancers'
+import { getWechatMermaidConfig } from '@/features/posts/content-enhancers'
 
 describe('content enhancers', () => {
   it('renders Mermaid labels as SVG text for WeChat copy compatibility', () => {

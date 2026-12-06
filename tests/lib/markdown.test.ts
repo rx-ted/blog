@@ -6,7 +6,7 @@ import {
   parseImportedMarkdown,
   renderMarkdownToEditorHtml,
   renderMarkdownToHtml,
-} from '@/lib/markdown'
+} from '@/features/posts/markdown/index'
 
 describe('markdown unified entry', () => {
   it('re-exports renderer helpers', () => {

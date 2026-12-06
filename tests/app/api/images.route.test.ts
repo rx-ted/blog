@@ -5,7 +5,7 @@ const mocks = vi.hoisted(() => ({
   getAppCloudflareEnv: vi.fn(),
 }))
 
-vi.mock('@/lib/cloudflare', () => ({
+vi.mock('@/server/cloudflare/env', () => ({
   getAppCloudflareEnv: mocks.getAppCloudflareEnv,
 }))
 

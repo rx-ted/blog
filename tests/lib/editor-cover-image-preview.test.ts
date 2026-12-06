@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { EditorCoverImagePreview } from '@/components/EditorCoverImagePreview'
+import { EditorCoverImagePreview } from '@/features/editor/components/EditorCoverImagePreview'
 
 describe('EditorCoverImagePreview', () => {
   it('lets pointer events reach the image outside the action buttons', () => {

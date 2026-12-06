@@ -5,7 +5,7 @@ import {
   buildFinalImagePrompt,
   runWorkersAiCompatImageRequest,
   shouldAllowReadableTextInGeneratedImage,
-} from '@/lib/ai-image'
+} from '@/features/ai/services/ai-image.service'
 
 describe('ai-image workers ai compat image request', () => {
   afterEach(() => {

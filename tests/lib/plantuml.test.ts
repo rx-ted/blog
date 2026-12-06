@@ -3,7 +3,7 @@ import {
   buildPlantUmlSvgUrl,
   encodePlantUml,
   normalizePlantUmlCode,
-} from '@/lib/plantuml'
+} from '@/features/posts/plantuml'
 
 describe('plantuml helpers', () => {
   it('wraps snippets without start and end markers', () => {

@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { fetchPageMarkdown, searchWeb } from '@/lib/ai-web-research'
+import {
+  fetchPageMarkdown,
+  searchWeb,
+} from '@/features/ai/services/ai-web-research.service'
 
 describe('ai web research helpers', () => {
   it('returns a clear error when web research is disabled', async () => {

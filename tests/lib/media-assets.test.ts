@@ -4,7 +4,7 @@ import {
   listMediaAssets,
   recordAiChatToolAction,
   upsertMediaAsset,
-} from '@/lib/db'
+} from '@/features/media/server'
 
 function createRecordingDb(
   options: {

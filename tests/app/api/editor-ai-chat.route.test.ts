@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
   recordAiChatToolAction: vi.fn(),
 }))
 
-vi.mock('@/lib/server/route-helpers', () => ({
+vi.mock('@/server/http/route-helpers', () => ({
   ensureAuthenticatedRequest: mocks.ensureAuthenticatedRequest,
   getRouteEnvWithDb: mocks.getRouteEnvWithDb,
   jsonError: (message: string, status = 500) =>
@@ -26,27 +26,27 @@ vi.mock('@/lib/server/route-helpers', () => ({
   parseJsonBody: mocks.parseJsonBody,
 }))
 
-vi.mock('@/lib/ai', () => ({
+vi.mock('@/features/ai/services/ai-runtime', () => ({
   getAiRuntimeEnv: mocks.getAiRuntimeEnv,
   resolveConfig: mocks.resolveConfig,
 }))
 
-vi.mock('@/lib/ai-image', () => ({
+vi.mock('@/features/ai/services/ai-image.service', () => ({
   generateEditorImage: mocks.generateEditorImage,
 }))
 
-vi.mock('@/lib/ai-transcript-research', () => ({
+vi.mock('@/features/ai/services/ai-transcript-research.service', () => ({
   fetchTranscript: mocks.fetchTranscript,
   isSupportedTranscriptUrl: (url: string) =>
     /xiaoyuzhoufm\.com|youtube\.com|youtu\.be|bilibili\.com|b23\.tv/.test(url),
 }))
 
-vi.mock('@/lib/ai-web-research', () => ({
+vi.mock('@/features/ai/services/ai-web-research.service', () => ({
   searchWeb: mocks.searchWeb,
   fetchPageMarkdown: mocks.fetchPageMarkdown,
 }))
 
-vi.mock('@/lib/repositories/media-assets', () => ({
+vi.mock('@/features/media/server', () => ({
   linkMediaAssetToArticle: mocks.linkMediaAssetToArticle,
   recordAiChatToolAction: mocks.recordAiChatToolAction,
 }))

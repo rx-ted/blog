@@ -15,7 +15,8 @@
       "!**/node_modules",
       "!**/worker-configuration.d.ts",
       "!**/cloudflare-env.d.ts",
-      "!**/next-env.d.ts"
+      "!**/next-env.d.ts",
+      "!**/.changeset"
     ]
   },
   "formatter": {

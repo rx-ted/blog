@@ -23,36 +23,37 @@ vi.mock('openai', () => ({
   },
 }))
 
-vi.mock('@/lib/ai-post-generator/storage', () => ({
+vi.mock('@/features/ai/ai-post-generator/storage', () => ({
   ensureAiPostGeneratorInfrastructure:
     mocks.ensureAiPostGeneratorInfrastructure,
   getAiPostGeneratorByTarget: mocks.getAiPostGeneratorByTarget,
   listAiPostGenerators: mocks.listAiPostGenerators,
 }))
 
-vi.mock('@/lib/ai-provider-profiles', async () => {
+vi.mock('@/features/ai/config/ai-provider-profiles', async () => {
   const actual = await vi.importActual<
-    typeof import('@/lib/ai-provider-profiles')
-  >('@/lib/ai-provider-profiles')
+    typeof import('@/features/ai/config/ai-provider-profiles')
+  >('@/features/ai/config/ai-provider-profiles')
   return {
     ...actual,
     resolveAiProfileConfig: mocks.resolveAiProfileConfig,
   }
 })
 
-vi.mock('@/lib/ai-image-config', async () => {
-  const actual = await vi.importActual<typeof import('@/lib/ai-image-config')>(
-    '@/lib/ai-image-config',
-  )
+vi.mock('@/features/ai/config/ai-image-config', async () => {
+  const actual = await vi.importActual<
+    typeof import('@/features/ai/config/ai-image-config')
+  >('@/features/ai/config/ai-image-config')
   return {
     ...actual,
     resolveAiImageProfileConfig: mocks.resolveAiImageProfileConfig,
   }
 })
 
-vi.mock('@/lib/ai-image', async () => {
-  const actual =
-    await vi.importActual<typeof import('@/lib/ai-image')>('@/lib/ai-image')
+vi.mock('@/features/ai/services/ai-image.service', async () => {
+  const actual = await vi.importActual<
+    typeof import('@/features/ai/services/ai-image.service')
+  >('@/features/ai/services/ai-image.service')
   return {
     ...actual,
     generateEditorImage: mocks.generateEditorImage,
@@ -62,7 +63,7 @@ vi.mock('@/lib/ai-image', async () => {
 import {
   generatePostCover,
   generatePostMetadata,
-} from '@/lib/ai-post-generators'
+} from '@/features/ai/services/ai-post-generators.service'
 
 describe('ai-post-generators', () => {
   beforeEach(() => {

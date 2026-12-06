@@ -4,7 +4,7 @@ import {
   extractTocFromTiptapDoc,
   formatTocForAi,
   formatTocItemForAi,
-} from '@/lib/article-toc'
+} from '@/features/posts/article-toc'
 
 function createDoc(nodes: Array<{ level: number; text: string }>) {
   return {

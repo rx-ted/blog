@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest'
 import {
   MAX_CONTEXT_LENGTH,
   MAX_COVER_PROMPT_LENGTH,
-} from '@/lib/ai-post-generator/constants'
+} from '@/features/ai/ai-post-generator/constants'
 import {
   buildContextBlock,
   buildCoverPrompt,
   buildTextSystemPrompt,
-} from '@/lib/ai-post-generator/prompts'
-import type { AiPostGeneratorRow } from '@/lib/ai-post-generator/types'
+} from '@/features/ai/ai-post-generator/prompts'
+import type { AiPostGeneratorRow } from '@/features/ai/ai-post-generator/types'
 
 const coverGenerator: AiPostGeneratorRow = {
   id: 1,

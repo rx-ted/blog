@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { renderLatexToMathSvgMarkup } from '@/lib/math-svg-render'
+import { renderLatexToMathSvgMarkup } from '@/features/posts/math-svg-render'
 
 describe('math svg renderer', () => {
   it('renders large operators as SVG for WeChat copy compatibility', async () => {

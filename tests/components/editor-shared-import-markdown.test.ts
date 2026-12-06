@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resolveImportedMarkdownDraftMeta } from '@/components/editor/shared/utils/import-markdown'
+import { resolveImportedMarkdownDraftMeta } from '@/features/editor/components/shared/utils/import-markdown'
 
 const currentMeta = {
   slug: 'current-slug',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildTextGenerationRequestOptions } from '@/lib/ai-post-generator/request-options'
+import { buildTextGenerationRequestOptions } from '@/features/ai/ai-post-generator/request-options'
 
 describe('ai-post-generator/request-options', () => {
   it('disables thinking for zhipu-compatible profiles', () => {

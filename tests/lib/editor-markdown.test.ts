@@ -3,7 +3,7 @@ import {
   hasEditorMarkdownMath,
   renderMarkdownToEditorHtml,
   renderMarkdownToHtml,
-} from '@/lib/editor-markdown'
+} from '@/features/editor/lib/editor-markdown'
 
 describe('editor markdown helpers', () => {
   it('renders common markdown blocks for AI chat output', () => {

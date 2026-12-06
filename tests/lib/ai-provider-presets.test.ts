@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { AI_PROVIDER_MAP } from '@/lib/ai-provider-presets'
+import { AI_PROVIDER_MAP } from '@/features/ai/config/ai-provider-presets'
 
 describe('AI provider presets', () => {
   it('keeps the official DeepSeek preset locked to V4 Flash', () => {

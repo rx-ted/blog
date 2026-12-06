@@ -4,7 +4,7 @@ import {
   isInfographicLanguage,
   isPlantUmlLanguage,
   isVisualDiagramLanguage,
-} from '@/lib/code-highlight'
+} from '@/features/posts/code-highlight'
 
 describe('code highlight helpers', () => {
   it('recognizes visual diagram languages that are rendered outside code highlighting', () => {

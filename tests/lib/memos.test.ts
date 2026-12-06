@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { generateMemoSlug } from '@/lib/repositories/memos'
+import { generateMemoSlug } from '@/features/memos/repositories/memos.repository'
 import {
   htmlToPlainText,
   parseMemoWritePayload,
   sanitizeMemoHtml,
-} from '@/lib/server/memo-payload'
-import { resolveLoginRedirect } from '@/lib/login-redirect'
+} from '@/features/memos/services/memo-payload'
+import { resolveLoginRedirect } from '@/features/auth/client/login-redirect'
 
 describe('memo payload', () => {
   it('strips scripts, inline handlers and javascript: urls', () => {

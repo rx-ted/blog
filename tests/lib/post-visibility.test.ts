@@ -2,13 +2,15 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   getPostBySlug,
-  isPubliclyAccessiblePost,
-  isSearchIndexablePost,
   parsePostTags,
   updatePost,
   updatePostBySlug,
-} from '@/lib/db'
-import type { Post } from '@/lib/repositories/types'
+} from '@/features/posts/server'
+import {
+  isPubliclyAccessiblePost,
+  isSearchIndexablePost,
+} from '@/server/database/types'
+import type { Post } from '@/server/database/types'
 
 const basePost: Post = {
   id: 1,

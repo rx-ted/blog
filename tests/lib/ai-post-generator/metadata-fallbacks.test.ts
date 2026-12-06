@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   resolveGeneratedSlug,
   resolveGeneratedTags,
-} from '@/lib/ai-post-generator/metadata-fallbacks'
+} from '@/features/ai/ai-post-generator/metadata-fallbacks'
 
 describe('ai-post-generator/metadata-fallbacks', () => {
   it('salvages tags from reasoning-only JSON output', () => {

@@ -5,7 +5,7 @@ import {
   resolveDirtySaveState,
   resolveEditorAutosaveDraftState,
   resolveEditorSaveMetadata,
-} from '@/components/editor/shared/utils/autosave'
+} from '@/features/editor/components/shared/utils/autosave'
 
 describe('editor shared autosave utils', () => {
   it('builds a stable snapshot payload', () => {

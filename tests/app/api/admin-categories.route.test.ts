@@ -10,14 +10,14 @@ const mocks = vi.hoisted(() => ({
   parseJsonBody: vi.fn(),
 }))
 
-vi.mock('@/lib/db', () => ({
+vi.mock('@/features/categories/server', () => ({
   getCategories: mocks.getCategories,
   createCategory: mocks.createCategory,
   updateCategory: mocks.updateCategory,
   deleteCategory: mocks.deleteCategory,
 }))
 
-vi.mock('@/lib/server/route-helpers', () => ({
+vi.mock('@/server/http/route-helpers', () => ({
   ensureAuthenticatedRequest: mocks.ensureAuthenticatedRequest,
   getRouteEnvWithDb: mocks.getRouteEnvWithDb,
   jsonError: (message: string, status = 500) =>

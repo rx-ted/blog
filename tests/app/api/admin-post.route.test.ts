@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   recordLocalizedRemoteAssets: vi.fn(),
 }))
 
-vi.mock('@/lib/db', () => ({
+vi.mock('@/features/posts/server', () => ({
   deletePost: mocks.deletePost,
   getPostById: mocks.getPostById,
   getPostBySlug: mocks.getPostBySlug,
@@ -23,15 +23,15 @@ vi.mock('@/lib/db', () => ({
   updatePost: mocks.updatePost,
 }))
 
-vi.mock('@/lib/cache', () => ({
+vi.mock('@/server/cache/kv', () => ({
   invalidatePublicContentCache: mocks.invalidatePublicContentCache,
 }))
 
-vi.mock('@/lib/background-jobs', () => ({
+vi.mock('@/features/posts/services/background-jobs.service', () => ({
   enqueueBackgroundJob: mocks.enqueueBackgroundJob,
 }))
 
-vi.mock('@/lib/server/route-helpers', () => ({
+vi.mock('@/server/http/route-helpers', () => ({
   ensureAuthenticatedRequest: mocks.ensureAuthenticatedRequest,
   getRouteContextWithDb: mocks.getRouteContextWithDb,
   jsonError: (message: string, status = 500) =>
@@ -40,7 +40,7 @@ vi.mock('@/lib/server/route-helpers', () => ({
   parseJsonBody: mocks.parseJsonBody,
 }))
 
-vi.mock('@/lib/remote-image-localization', () => ({
+vi.mock('@/features/posts/services/remote-image-localization.service', () => ({
   localizeRemotePostImages: mocks.localizeRemotePostImages,
   recordLocalizedRemoteAssets: mocks.recordLocalizedRemoteAssets,
   remoteImageResponse: (report: { found: number }) =>

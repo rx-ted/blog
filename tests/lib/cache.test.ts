@@ -9,7 +9,7 @@ import {
   invalidateCache,
   invalidatePublicContentCache,
   shouldUsePublicContentCache,
-} from '@/lib/cache'
+} from '@/server/cache/kv'
 
 type MockKV = {
   get: ReturnType<typeof vi.fn>

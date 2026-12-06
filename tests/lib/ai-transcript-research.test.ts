@@ -4,7 +4,7 @@ import {
   detectTranscriptPlatform,
   fetchTranscript,
   isSupportedTranscriptUrl,
-} from '@/lib/ai-transcript-research'
+} from '@/features/ai/services/ai-transcript-research.service'
 
 describe('ai transcript research helpers', () => {
   it('detects supported transcript platforms', () => {

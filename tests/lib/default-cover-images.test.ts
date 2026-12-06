@@ -5,7 +5,7 @@ import {
   pickDefaultPostCoverPath,
   resolveDefaultSiteCoverImage,
   resolvePostCoverImage,
-} from '@/lib/default-cover-images'
+} from '@/features/media/default-cover-images'
 
 describe('default cover images', () => {
   it('picks a stable default cover for the same seed', () => {

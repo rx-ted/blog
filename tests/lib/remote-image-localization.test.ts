@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { localizeRemotePostImages } from '@/lib/remote-image-localization'
+import { localizeRemotePostImages } from '@/features/posts/services/remote-image-localization.service'
 
 function createBucket(
   existing: Awaited<
