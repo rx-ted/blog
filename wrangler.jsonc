@@ -9,6 +9,9 @@
   "main": "worker.ts",
   "compatibility_date": "2026-04-14",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "alias": {
+    "server-only": "./scripts/shims/server-only.js"
+  },
 
   // ── 本地开发 ──────────────────────────────────────────────────────────────
   "dev": {

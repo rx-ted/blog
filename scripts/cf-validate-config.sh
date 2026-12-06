@@ -33,6 +33,10 @@ require_binding() {
 require_binding '"d1_databases"[[:space:]]*:' '"binding"[[:space:]]*:[[:space:]]*"DB"' "D1"
 require_binding '"r2_buckets"[[:space:]]*:' '"binding"[[:space:]]*:[[:space:]]*"IMAGES"' "R2"
 
+if rg -q '"kv_namespaces"[[:space:]]*:' "${CONFIG_PATH}"; then
+  require_binding '"kv_namespaces"[[:space:]]*:' '"binding"[[:space:]]*:[[:space:]]*"CACHE"' "KV (CACHE)"
+fi
+
 if ! rg -q '"NEXT_PUBLIC_SITE_URL"[[:space:]]*:[[:space:]]*"https?://[^"]+"' "${CONFIG_PATH}"; then
   echo "❌ Missing NEXT_PUBLIC_SITE_URL in ${CONFIG_PATH}" >&2
   exit 1
