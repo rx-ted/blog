@@ -12,8 +12,7 @@ import {
   handleImageDrop,
   handleImagePaste,
 } from 'novel'
-import { CodeBlockLowlight } from '@tiptap/extension-code-block-lowlight'
-import { common, createLowlight } from 'lowlight'
+import { CodeBlockMermaidExtension } from '@/features/editor/core/nodes/code-block/code-block-mermaid'
 import {
   Table,
   TableCell,
@@ -41,6 +40,7 @@ import { EditorLink } from '@/features/editor/lib/editor-link'
 import { hasMarkdownTable } from '@/features/editor/lib/editor-utils'
 import {
   hasEditorMarkdownMath,
+  htmlToMarkdownBody,
   renderMarkdownToEditorHtml,
 } from '@/features/posts'
 import { shouldRunEditorCommandNavigation } from '@/features/editor/lib/editor-keyboard'
@@ -53,8 +53,11 @@ import {
   WechatQRCodeNode,
 } from '@/features/editor/core/nodes/wechat/wechat-editor-nodes'
 import { slashCommand } from '@/features/editor/core/menus/suggestion-items'
+import {
+  SubscriptMark,
+  SuperscriptMark,
+} from '@/features/editor/core/nodes/marks/sub-super'
 
-const lowlight = createLowlight(common)
 const COPY_URL_ATTRIBUTES = [
   ['img', 'src'],
   ['a', 'href'],
@@ -103,12 +106,13 @@ function handleEditorCopy(view: EditorView, event: ClipboardEvent) {
   const html = container.innerHTML
   if (!html.trim()) return false
 
+  const markdown = htmlToMarkdownBody(html)
+  const plain =
+    markdown || state.doc.textBetween(selection.from, selection.to, '\n\n')
+
   event.preventDefault()
   event.clipboardData.setData('text/html', html)
-  event.clipboardData.setData(
-    'text/plain',
-    state.doc.textBetween(selection.from, selection.to, '\n\n'),
-  )
+  event.clipboardData.setData('text/plain', plain)
   return true
 }
 
@@ -119,11 +123,7 @@ export interface EditorExtensionOptions {
 export function createEditorExtensions(options: EditorExtensionOptions = {}) {
   return [
     StarterKit.configure({ heading: { levels: [1, 2, 3] }, codeBlock: false }),
-    CodeBlockLowlight.configure({
-      lowlight,
-      defaultLanguage: 'plaintext',
-      HTMLAttributes: { class: 'code-block-lowlight' },
-    }),
+    CodeBlockMermaidExtension,
     TextStyle,
     Color,
     HighlightExtension,
@@ -132,6 +132,8 @@ export function createEditorExtensions(options: EditorExtensionOptions = {}) {
       imageActions: options.imageActions ?? {},
     } as never),
     TiptapUnderline,
+    SubscriptMark,
+    SuperscriptMark,
     EditorLink.configure({
       openOnClick: false,
       autolink: true,

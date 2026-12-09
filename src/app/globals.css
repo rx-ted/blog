@@ -171,6 +171,222 @@ textarea:focus {
   }
 }
 
+/* Editor / mobile preview dark-mode overrides.
+   WeChat preview HTML inlines light theme styles for export fidelity,
+   but the writing-page mobile preview should follow the editor theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article.wechat-export-root,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-root,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-article {
+    background: var(--editor-panel) !important;
+    color: var(--editor-ink) !important;
+  }
+
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-title,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    p,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    li,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    h1,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    h2,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    h3,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    h4,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    h5,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    h6,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    strong,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    em,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    blockquote {
+    color: var(--editor-ink) !important;
+  }
+
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    a {
+    color: var(--editor-link) !important;
+  }
+
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    blockquote {
+    background: var(--editor-quote-bg) !important;
+    border-left-color: var(--editor-accent) !important;
+  }
+
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    pre,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    code {
+    background: var(--editor-code-bg) !important;
+    border-color: var(--editor-code-border) !important;
+    color: var(--editor-ink) !important;
+  }
+
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    table
+    th,
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    table
+    td {
+    border-color: var(--editor-line) !important;
+    color: var(--editor-ink) !important;
+    background: transparent !important;
+  }
+
+  :root:not([data-color-mode="light"])
+    .mobile-preview-article
+    .wechat-export-content
+    hr {
+    border-color: var(--editor-line) !important;
+    background: var(--editor-line) !important;
+  }
+
+  :root:not([data-color-mode="light"]) .editor-mobile-preview-surface,
+  :root:not([data-color-mode="light"])
+    .editor-mobile-preview-surface
+    .ProseMirror,
+  :root:not([data-color-mode="light"])
+    .editor-mobile-preview-surface
+    .novel-prose {
+    background: transparent;
+    color: var(--editor-ink);
+  }
+}
+
+:root[data-color-mode="dark"] .mobile-preview-article.wechat-export-root,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-root,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-article {
+  background: var(--editor-panel) !important;
+  color: var(--editor-ink) !important;
+}
+
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-title,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content p,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content li,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content h1,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content h2,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content h3,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content h4,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content h5,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content h6,
+:root[data-color-mode="dark"]
+  .mobile-preview-article
+  .wechat-export-content
+  strong,
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content em,
+:root[data-color-mode="dark"]
+  .mobile-preview-article
+  .wechat-export-content
+  blockquote {
+  color: var(--editor-ink) !important;
+}
+
+:root[data-color-mode="dark"] .mobile-preview-article .wechat-export-content a {
+  color: var(--editor-link) !important;
+}
+
+:root[data-color-mode="dark"]
+  .mobile-preview-article
+  .wechat-export-content
+  blockquote {
+  background: var(--editor-quote-bg) !important;
+  border-left-color: var(--editor-accent) !important;
+}
+
+:root[data-color-mode="dark"]
+  .mobile-preview-article
+  .wechat-export-content
+  pre,
+:root[data-color-mode="dark"]
+  .mobile-preview-article
+  .wechat-export-content
+  code {
+  background: var(--editor-code-bg) !important;
+  border-color: var(--editor-code-border) !important;
+  color: var(--editor-ink) !important;
+}
+
+:root[data-color-mode="dark"]
+  .mobile-preview-article
+  .wechat-export-content
+  table
+  th,
+:root[data-color-mode="dark"]
+  .mobile-preview-article
+  .wechat-export-content
+  table
+  td {
+  border-color: var(--editor-line) !important;
+  color: var(--editor-ink) !important;
+  background: transparent !important;
+}
+
+:root[data-color-mode="dark"]
+  .mobile-preview-article
+  .wechat-export-content
+  hr {
+  border-color: var(--editor-line) !important;
+  background: var(--editor-line) !important;
+}
+
+:root[data-color-mode="dark"] .editor-mobile-preview-surface,
+:root[data-color-mode="dark"] .editor-mobile-preview-surface .ProseMirror,
+:root[data-color-mode="dark"] .editor-mobile-preview-surface .novel-prose {
+  background: transparent;
+  color: var(--editor-ink);
+}
+
 .editor-surface {
   min-height: calc(100vh - 13rem);
 }
@@ -1715,7 +1931,7 @@ textarea:focus {
   border: 1px solid var(--editor-line);
   border-radius: 8px;
   padding: 0.75rem 1rem;
-  background: #fafafa;
+  background: var(--editor-panel);
 }
 .math-editor-label {
   display: block;
@@ -1731,7 +1947,8 @@ textarea:focus {
   border: 1px solid var(--editor-line);
   border-radius: 4px;
   padding: 0.5rem;
-  background: white;
+  background: var(--editor-app-bg);
+  color: var(--editor-ink);
   resize: vertical;
   outline: none;
 }
@@ -1748,10 +1965,10 @@ textarea:focus {
   transition: background 0.15s;
 }
 .math-node-rendered:hover {
-  background: #f0f4ff;
+  background: var(--editor-soft);
 }
 .math-selected {
-  background: #e8f0fe;
+  background: color-mix(in srgb, var(--editor-accent) 12%, transparent);
 }
 .math-display {
   text-align: center;
@@ -1765,6 +1982,17 @@ textarea:focus {
   margin: 1.5rem 0;
   text-align: center;
   overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  background: var(--editor-soft);
+  border: 1px solid var(--editor-line);
+  color: var(--editor-ink);
+}
+.math-block-wrapper .katex-display {
+  margin: 0;
+}
+.math-inline-wrapper {
+  display: inline;
 }
 
 /* ── 主题：logo 字体变量 ── */
@@ -2272,4 +2500,86 @@ textarea:focus {
   .theme-home-terminal .terminal-post-body {
     min-width: 0;
   }
+}
+
+/* Editor code block NodeView + Mermaid preview */
+.codeblock-nodeview {
+  margin: 1.25rem 0;
+}
+.codeblock-nodeview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #272727;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: #2a2a2a;
+  color: #d6d6d6;
+  font-size: 12px;
+}
+.codeblock-nodeview-lang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  text-transform: lowercase;
+  opacity: 0.9;
+}
+.codeblock-nodeview-btn {
+  border: 1px solid #444;
+  background: #1f1f1f;
+  color: #f3f3f3;
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.codeblock-nodeview-btn:hover {
+  background: #333;
+}
+.codeblock-nodeview .code-block-lowlight {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.codeblock-mermaid-preview {
+  border: 1px solid #3a3a3a;
+  border-top: 0;
+  background: #fff;
+  color: #222;
+  padding: 0.75rem;
+  overflow-x: auto;
+}
+.codeblock-mermaid-preview-empty,
+.codeblock-mermaid-status {
+  font-size: 12px;
+  color: #666;
+}
+.codeblock-mermaid-error {
+  color: #b42318;
+  font-size: 12px;
+}
+.codeblock-mermaid-error-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.codeblock-mermaid-error pre {
+  margin: 0;
+  white-space: pre-wrap;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.codeblock-mermaid-svg svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Make task list checkboxes obviously interactive in editor */
+.novel-prose ul[data-type="taskList"] li > label input[type="checkbox"] {
+  cursor: pointer;
 }

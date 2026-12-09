@@ -1,4 +1,5 @@
 // 参考：https://opennext.js.org/cloudflare/howtos/custom-worker
+import './src/server/polyfills/console-create-task'
 import { default as handler } from './open-next-handler.js'
 
 import {

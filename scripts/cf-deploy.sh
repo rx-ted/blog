@@ -63,7 +63,8 @@ else
     echo "==> build changed or no previous artifact, rebuilding OpenNext bundle"
   fi
   rm -rf .next .open-next
-  npx opennextjs-cloudflare build
+  # Filter known noisy upstream bundler warnings (Next/React/OpenNext bundles).
+  npx opennextjs-cloudflare build 2> >(grep --line-buffered -vE '\[direct-eval\]|Using direct eval with a bundler is not recommended|https://esbuild\.github\.io/link/direct-eval|\[duplicate-case\]|This case clause will never be evaluated because it duplicates an earlier case clause|The earlier case clause is here:|Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly|You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource\.' >&2 || true)
 
   mkdir -p "$(dirname "${HASH_FILE}")"
   printf '%s\n' "${current_hash}" > "${HASH_FILE}"
@@ -76,4 +77,5 @@ npx wrangler d1 execute DB \
   --file="${REPO_ROOT}/db/schema.sql" \
   -c "${CONFIG_PATH}"
 
-npx opennextjs-cloudflare deploy -c "${CONFIG_PATH}"
+# Filter known noisy upstream bundler warnings (Next/React/OpenNext bundles).
+npx opennextjs-cloudflare deploy -c "${CONFIG_PATH}" 2> >(grep --line-buffered -vE '\[direct-eval\]|Using direct eval with a bundler is not recommended|https://esbuild\.github\.io/link/direct-eval|\[duplicate-case\]|This case clause will never be evaluated because it duplicates an earlier case clause|The earlier case clause is here:|Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly|You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource\.' >&2 || true)

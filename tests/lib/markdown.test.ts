@@ -12,6 +12,12 @@ describe('markdown unified entry', () => {
   it('re-exports renderer helpers', () => {
     expect(renderMarkdownToHtml('## Title')).toContain('<h2>Title</h2>')
     expect(renderMarkdownToEditorHtml('## Title')).toContain('<h2>Title</h2>')
+    expect(renderMarkdownToEditorHtml('H~2~O and x^2^')).toContain(
+      '<sub>2</sub>',
+    )
+    expect(renderMarkdownToEditorHtml('H~2~O and x^2^')).toContain(
+      '<sup>2</sup>',
+    )
     expect(hasEditorMarkdownMath(String.raw`\(a+b\)`)).toBe(true)
   })
 

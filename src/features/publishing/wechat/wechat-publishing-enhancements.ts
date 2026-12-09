@@ -146,7 +146,7 @@ function normalizeKind(value: string): WechatBlockKind | null {
 }
 
 function getDocument(root: ParentNode) {
-  if (root instanceof Document) return root
+  if (typeof Document !== 'undefined' && root instanceof Document) return root
 
   const doc = (root as Node).ownerDocument
   if (!doc) throw new Error('无法解析公众号导出文档')
@@ -743,7 +743,11 @@ function replaceInlineMarkupTextNode(node: Text) {
 
 export function normalizeWechatInlineMarkup(root: ParentNode) {
   const doc = getDocument(root)
-  const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+  const filter = (
+    globalThis as unknown as { NodeFilter?: { SHOW_TEXT: number } }
+  ).NodeFilter
+  const showText = filter?.SHOW_TEXT ?? 4
+  const walker = doc.createTreeWalker(root, showText, {
     acceptNode: (node) => {
       const parent = node.parentElement
       if (
@@ -873,8 +877,24 @@ export function normalizeWechatPublishingHtml(html: string) {
   if (!html || typeof DOMParser === 'undefined') return html
 
   const doc = new DOMParser().parseFromString(html, 'text/html')
-  normalizeWechatPublishingBlocks(doc)
-  normalizeWechatInlineMarkup(doc)
-  normalizeWechatImageFigures(doc)
-  return doc.body.innerHTML
+  const root = (doc.body || doc) as unknown as ParentNode
+  normalizeWechatPublishingBlocks(root)
+  normalizeWechatInlineMarkup(root)
+  normalizeWechatImageFigures(root)
+  const out =
+    ((doc.body || (root as unknown as HTMLElement)) as HTMLElement).innerHTML ??
+    ''
+  if (out.trim()) return out
+
+  // Fallback for DOM parsers that don't populate <body> (some linkedom setups).
+  if (typeof document !== 'undefined') {
+    const container = document.createElement('div')
+    container.innerHTML = html
+    normalizeWechatPublishingBlocks(container as unknown as ParentNode)
+    // Skip inline-markup/image-figure normalization in fallback mode to avoid
+    // NodeFilter/tree-walker incompatibilities across DOM shims; blocks are enough.
+    return container.innerHTML
+  }
+
+  return html
 }

@@ -70,8 +70,13 @@ pkill -9 -f wrangler 2>/dev/null || true
 pkill -9 -f workerd 2>/dev/null || true
 sleep 1
 
+filter_noisy_warnings() {
+  # Suppress known noisy upstream bundler/runtime warnings from Next/React/OpenNext bundles.
+  grep --line-buffered -vE '\[direct-eval\]|Using direct eval with a bundler is not recommended|https://esbuild\.github\.io/link/direct-eval|\[duplicate-case\]|This case clause will never be evaluated because it duplicates an earlier case clause|The earlier case clause is here:|Vectorize Index bindings do not support local development, and so parts of your Worker may not work correctly|You can set `remote: true` for the binding definition in your configuration file to access a remote version of the resource\.' >&2 || true
+}
+
 rm -rf .next .open-next
-npx opennextjs-cloudflare build
+npx opennextjs-cloudflare build 2> >(filter_noisy_warnings)
 
 preview_cmd=(npx opennextjs-cloudflare preview -c "${CONFIG_PATH}")
 
@@ -93,4 +98,4 @@ else
   fi
 fi
 
-WRANGLER_SEND_METRICS=false "${preview_cmd[@]}"
+WRANGLER_SEND_METRICS=false "${preview_cmd[@]}" 2> >(filter_noisy_warnings)

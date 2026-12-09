@@ -22,7 +22,7 @@ export function NovelMobilePreview({
 }: NovelMobilePreviewProps) {
   return (
     <section
-      className="group relative hidden w-[430px] shrink-0 border-l border-[var(--editor-line)] bg-white lg:block"
+      className="group relative hidden w-[430px] shrink-0 border-l border-[var(--editor-line)] bg-[var(--editor-app-bg)] text-[var(--editor-ink)] lg:block"
       style={{
         position: 'sticky',
         top: '3.5rem',
@@ -40,24 +40,34 @@ export function NovelMobilePreview({
       </div>
       <div
         ref={scrollRef}
-        className="mobile-preview-scroll h-full overflow-y-auto bg-white px-5 py-8"
+        className="mobile-preview-scroll h-full overflow-y-auto bg-[var(--editor-app-bg)] px-5 py-8"
       >
         {previewError ? (
-          <div role="alert" className="text-center text-sm text-gray-500">
+          <div
+            role="alert"
+            className="text-center text-sm text-[var(--editor-muted)]"
+          >
             预览加载失败。
-            <button type="button" className="ml-2 underline" onClick={onRetry}>
+            <button
+              type="button"
+              className="ml-2 underline text-[var(--editor-ink)]"
+              onClick={onRetry}
+            >
               重试
             </button>
           </div>
         ) : (
           !previewHtml && (
-            <div role="status" className="text-center text-sm text-gray-500">
+            <div
+              role="status"
+              className="text-center text-sm text-[var(--editor-muted)]"
+            >
               加载预览...
             </div>
           )
         )}
         <div
-          className="mobile-preview-article mobile-wechat-preview mx-auto w-full max-w-[390px] overflow-hidden rounded-lg bg-white"
+          className="mobile-preview-article mobile-wechat-preview mx-auto w-full max-w-[390px] overflow-hidden rounded-lg bg-[var(--editor-panel)] shadow-sm ring-1 ring-[var(--editor-line)]"
           dangerouslySetInnerHTML={{ __html: previewHtml }}
         />
       </div>

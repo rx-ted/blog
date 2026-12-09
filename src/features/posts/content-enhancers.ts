@@ -121,17 +121,25 @@ function getMermaidTargets(root: DomRoot) {
     targets.push(element)
   }
 
-  for (const code of Array.from(
-    root.querySelectorAll<HTMLElement>('pre > code'),
-  )) {
-    const language = getCodeLanguage(code)
+  const codeBlocks = Array.from(
+    root.querySelectorAll<HTMLElement>(
+      'pre > code, pre[class*="language-mermaid"]',
+    ),
+  )
+
+  for (const node of codeBlocks) {
+    const code =
+      node.tagName.toLowerCase() === 'code'
+        ? node
+        : (node.querySelector('code') as HTMLElement | null)
+    const language = code ? getCodeLanguage(code) : getCodeLanguage(node)
     if (!isMermaidLanguage(language)) continue
-    const pre = code.closest('pre')
+    const pre = node.closest('pre')
     if (!pre || pre.closest('[data-mermaid-code]')) continue
 
     const container = createMermaidContainer(
-      code.ownerDocument,
-      code.textContent || '',
+      (code || node).ownerDocument,
+      (code || node).textContent || '',
     )
     pre.replaceWith(container)
     targets.push(container)
