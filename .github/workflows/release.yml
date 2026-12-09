@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - qiaomu-blog-opensource
 
 concurrency:
   group: release-${{ github.workflow }}-${{ github.ref }}

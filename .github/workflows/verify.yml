@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - qiaomu-blog-opensource
       - feat/**
       - fix/**
       - chore/**
