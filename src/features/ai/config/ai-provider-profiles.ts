@@ -1,3 +1,5 @@
+export type AiConnectionMode = 'server' | 'browser'
+
 export interface AIProviderProfileRow {
   id: number
   name: string
@@ -12,6 +14,7 @@ export interface AIProviderProfileRow {
   max_tokens: number
   api_key_masked: string
   is_default: number
+  connection_mode: AiConnectionMode
   created_at: number
   updated_at: number
 }
@@ -153,6 +156,14 @@ export function normalizeBaseUrl(input: string): string {
   return input.trim().replace(/\/+$/, '')
 }
 
+export function normalizeAiConnectionMode(
+  value: unknown,
+  provider?: string,
+): AiConnectionMode {
+  if (value === 'browser' || value === 'server') return value
+  return provider === 'ollama' ? 'browser' : 'server'
+}
+
 export function isWorkersAiBaseUrl(input: string): boolean {
   const normalized = normalizeBaseUrl(input || '')
   return /api\.cloudflare\.com\/client\/v4\/accounts\/[^/]+\/ai(?:\/|$)/i.test(
@@ -273,11 +284,32 @@ export async function ensureAiProviderProfilesTable(
       api_key_encrypted TEXT NOT NULL DEFAULT '',
       api_key_masked TEXT NOT NULL DEFAULT '',
       is_default INTEGER NOT NULL DEFAULT 0,
+      connection_mode TEXT NOT NULL DEFAULT 'server',
       created_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now')),
       updated_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now'))
     )
   `)
     .run()
+
+  const tableInfo = await db
+    .prepare('PRAGMA table_info(ai_provider_profiles)')
+    .all<{ name: string }>()
+  const hasConnectionMode = (tableInfo.results || []).some(
+    (col) => col.name === 'connection_mode',
+  )
+  if (!hasConnectionMode) {
+    await db
+      .prepare(
+        "ALTER TABLE ai_provider_profiles ADD COLUMN connection_mode TEXT NOT NULL DEFAULT 'server'",
+      )
+      .run()
+    // One-time backfill: existing ollama profiles default to browser mode for local use.
+    await db
+      .prepare(
+        "UPDATE ai_provider_profiles SET connection_mode = 'browser' WHERE provider = 'ollama'",
+      )
+      .run()
+  }
 }
 
 async function ensureAiActionsTable(db: D1Database): Promise<void> {
@@ -414,8 +446,8 @@ async function migrateLegacyConfigIfNeeded(
     INSERT INTO ai_provider_profiles (
       name, provider, provider_name, provider_type, provider_category, api_key_url,
       base_url, model, temperature, max_tokens,
-      api_key_encrypted, api_key_masked, is_default, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, strftime('%s', 'now'), strftime('%s', 'now'))
+      api_key_encrypted, api_key_masked, is_default, connection_mode, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, strftime('%s', 'now'), strftime('%s', 'now'))
   `)
     .bind(
       DEFAULT_PROFILE_NAME,
@@ -430,6 +462,10 @@ async function migrateLegacyConfigIfNeeded(
       clampMaxTokens(Number(cfg.max_tokens)),
       encryptedKey,
       masked,
+      normalizeAiConnectionMode(
+        (cfg as { connection_mode?: unknown }).connection_mode,
+        cfg.provider || 'custom',
+      ),
     )
     .run()
 }
@@ -470,6 +506,7 @@ export async function resolveAiProfileConfig(
   api_key: string
   api_key_masked: string
   is_default: number
+  connection_mode: AiConnectionMode
 } | null> {
   await ensureAiConfigInfrastructure(db, secret)
 
@@ -514,6 +551,10 @@ export async function resolveAiProfileConfig(
     api_key: apiKey,
     api_key_masked: selected.api_key_masked,
     is_default: selected.is_default,
+    connection_mode: normalizeAiConnectionMode(
+      selected.connection_mode,
+      selected.provider,
+    ),
   }
 }
 
@@ -522,5 +563,9 @@ export function mapProfileRow(row: AIProviderProfileRow): AIProviderProfileRow {
     ...row,
     temperature: clampTemperature(Number(row.temperature)),
     max_tokens: clampMaxTokens(Number(row.max_tokens)),
+    connection_mode: normalizeAiConnectionMode(
+      row.connection_mode,
+      row.provider,
+    ),
   }
 }

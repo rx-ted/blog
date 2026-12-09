@@ -30,6 +30,12 @@ import {
   writeStoredHistory,
 } from '@/lib/client/background-task'
 import {
+  isBrowserDirectConfig,
+  resolveBrowserAiRuntime,
+  type BrowserAiRuntimeConfig,
+} from '@/features/ai/client/browser-ai'
+import { createBrowserChatTransport } from '@/features/ai/client/browser-chat-transport'
+import {
   buildEditorAiChatStorageKey,
   collectAppliedToolCallIdsFromMessages,
   isDraftEditorAiDocumentKey,
@@ -269,7 +275,7 @@ const QUICK_PROMPTS = [
   '帮我指出这篇文章最需要改进的三个地方。',
   '基于当前文章，给我 5 个更有吸引力但不标题党的标题。',
   '为当前文章生成一段自然、有信息量的中文摘要。',
-  '根据当前文章生成一张适合正文的配图。',
+  '帮我把这篇文章的开头改写得更吸引人。',
 ]
 
 const CLIENT_TOOL_NAMES = new Set<string>([
@@ -1022,6 +1028,9 @@ export function EditorAiChatPanel({
   const [selectedImageProfileId, setSelectedImageProfileId] = useState<
     number | null
   >(null)
+  const [browserRuntime, setBrowserRuntime] =
+    useState<BrowserAiRuntimeConfig | null>(null)
+  const browserRuntimeRef = useRef<BrowserAiRuntimeConfig | null>(null)
   const scrollRef = useRef<HTMLDivElement | null>(null)
   const hydratedRef = useRef(true)
   const switchingSessionRef = useRef(false)
@@ -1123,6 +1132,27 @@ export function EditorAiChatPanel({
   }, [])
 
   useEffect(() => {
+    let cancelled = false
+    void (async () => {
+      try {
+        const runtime = await resolveBrowserAiRuntime({
+          profileId: selectedTextProfileId,
+        })
+        if (cancelled) return
+        browserRuntimeRef.current = runtime
+        setBrowserRuntime(runtime)
+      } catch {
+        if (cancelled) return
+        browserRuntimeRef.current = null
+        setBrowserRuntime(null)
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [selectedTextProfileId])
+
+  useEffect(() => {
     activeSessionIdRef.current = activeSessionId
     const activeSession = sessionsRef.current.find(
       (session) => session.id === activeSessionId,
@@ -1132,31 +1162,48 @@ export function EditorAiChatPanel({
     )
   }, [activeSessionId, sessions])
 
-  const transport = useMemo(
-    () =>
-      new DefaultChatTransport<EditorAiChatMessage>({
-        api: '/api/editor/ai-chat',
-        credentials: 'same-origin',
-        prepareSendMessagesRequest({
-          id,
-          messages: nextMessages,
-          body,
-          trigger,
-          messageId,
-        }) {
-          return {
-            body: {
-              ...body,
-              id,
-              messages: sanitizeMessagesForTransport(nextMessages),
-              trigger,
-              messageId,
-            },
+  const browserDirect = isBrowserDirectConfig(browserRuntime)
+  const transport = useMemo(() => {
+    if (browserDirect) {
+      return createBrowserChatTransport({
+        getConfig: async () => {
+          const runtime = await resolveBrowserAiRuntime({
+            profileId: selectedTextProfileIdRef.current,
+          })
+          if (!isBrowserDirectConfig(runtime)) {
+            throw new Error(
+              '当前模型未开启浏览器直连，请切换为服务端代理模式或刷新后重试。',
+            )
           }
+          return runtime
         },
-      }),
-    [],
-  )
+        getContext: () =>
+          getContextRef.current() as unknown as Record<string, unknown>,
+      })
+    }
+
+    return new DefaultChatTransport<EditorAiChatMessage>({
+      api: '/api/editor/ai-chat',
+      credentials: 'same-origin',
+      prepareSendMessagesRequest({
+        id,
+        messages: nextMessages,
+        body,
+        trigger,
+        messageId,
+      }) {
+        return {
+          body: {
+            ...body,
+            id,
+            messages: sanitizeMessagesForTransport(nextMessages),
+            trigger,
+            messageId,
+          },
+        }
+      },
+    })
+  }, [browserDirect])
 
   const persistSessions = useCallback(
     (updater: (current: EditorAiChatSession[]) => EditorAiChatSession[]) => {

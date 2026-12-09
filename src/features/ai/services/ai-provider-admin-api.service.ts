@@ -9,6 +9,7 @@ import {
   ensureDefaultProfileId,
   mapProfileRow,
   maskApiKey,
+  normalizeAiConnectionMode,
   normalizeBaseUrl,
   resolveAiConfigSecret,
   type AIProviderProfileRow,
@@ -28,6 +29,7 @@ interface SaveProfileBody {
   max_tokens?: number
   api_key?: string
   is_default?: boolean
+  connection_mode?: 'server' | 'browser'
 }
 
 function buildProfilePayload(body: SaveProfileBody) {
@@ -39,9 +41,10 @@ function buildProfilePayload(body: SaveProfileBody) {
   if (!baseUrl) return { error: 'Base URL 不能为空' }
   if (!model) return { error: '模型名称不能为空' }
 
+  const provider = (body.provider || 'custom').trim() || 'custom'
   return {
     name,
-    provider: (body.provider || 'custom').trim() || 'custom',
+    provider,
     provider_name: (body.provider_name || '').trim(),
     provider_type:
       (body.provider_type || 'openai_compatible').trim() || 'openai_compatible',
@@ -51,6 +54,7 @@ function buildProfilePayload(body: SaveProfileBody) {
     model,
     temperature: clampTemperature(Number(body.temperature)),
     max_tokens: clampMaxTokens(Number(body.max_tokens)),
+    connection_mode: normalizeAiConnectionMode(body.connection_mode, provider),
   }
 }
 
@@ -58,7 +62,7 @@ async function listProfiles(db: D1Database) {
   const { results } = await db
     .prepare(`
     SELECT id, name, provider, provider_name, provider_type, provider_category, api_key_url,
-           base_url, model, temperature, max_tokens, api_key_masked, is_default,
+           base_url, model, temperature, max_tokens, api_key_masked, is_default, connection_mode,
            created_at, updated_at
     FROM ai_provider_profiles
     ORDER BY is_default DESC, updated_at DESC, id DESC
@@ -124,8 +128,8 @@ export async function POST(req: NextRequest) {
     INSERT INTO ai_provider_profiles (
       name, provider, provider_name, provider_type, provider_category, api_key_url,
       base_url, model, temperature, max_tokens, api_key_encrypted, api_key_masked,
-      is_default, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, strftime('%s', 'now'), strftime('%s', 'now'))
+      is_default, connection_mode, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, strftime('%s', 'now'), strftime('%s', 'now'))
   `)
     .bind(
       payload.name,
@@ -141,6 +145,7 @@ export async function POST(req: NextRequest) {
       encrypted,
       masked,
       body.is_default ? 1 : 0,
+      payload.connection_mode,
     )
     .run()
 
@@ -157,7 +162,7 @@ export async function POST(req: NextRequest) {
   const row = await db
     .prepare(`
     SELECT id, name, provider, provider_name, provider_type, provider_category, api_key_url,
-           base_url, model, temperature, max_tokens, api_key_masked, is_default,
+           base_url, model, temperature, max_tokens, api_key_masked, is_default, connection_mode,
            created_at, updated_at
     FROM ai_provider_profiles WHERE id = ?
   `)
@@ -245,6 +250,7 @@ export async function PUT(req: NextRequest) {
     'max_tokens = ?',
     'api_key_masked = ?',
     'is_default = ?',
+    'connection_mode = ?',
     "updated_at = strftime('%s', 'now')",
   ]
   const values: Array<string | number> = [
@@ -260,6 +266,7 @@ export async function PUT(req: NextRequest) {
     payload.max_tokens,
     masked,
     nextIsDefault,
+    payload.connection_mode,
   ]
 
   if (encrypted !== null) {
@@ -285,7 +292,7 @@ export async function PUT(req: NextRequest) {
   const row = await db
     .prepare(`
     SELECT id, name, provider, provider_name, provider_type, provider_category, api_key_url,
-           base_url, model, temperature, max_tokens, api_key_masked, is_default,
+           base_url, model, temperature, max_tokens, api_key_masked, is_default, connection_mode,
            created_at, updated_at
     FROM ai_provider_profiles WHERE id = ?
   `)

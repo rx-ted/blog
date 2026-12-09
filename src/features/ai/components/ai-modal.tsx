@@ -14,6 +14,12 @@ import {
 } from '@/features/editor'
 import { useToast } from '@/components/feedback/Toast'
 
+import {
+  isBrowserDirectConfig,
+  resolveBrowserAiRuntime,
+  streamBrowserChatCompletion,
+} from '@/features/ai/client/browser-ai'
+
 interface AiActionItem {
   id: number
   action_key: string
@@ -446,51 +452,86 @@ export function AIModal({
       let output = ''
 
       try {
-        const res = await fetch('/api/editor/ai', {
-          method: 'POST',
+        const runtime = await resolveBrowserAiRuntime({
+          action: actionKey,
           signal: controller.signal,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            action: actionKey,
-            text: effectiveInputText,
-            ...(customInput ? { customPrompt: customInput } : {}),
-          }),
         })
 
-        if (!res.ok) {
-          const errData = (await res
-            .json()
-            .catch(() => ({ error: 'AI 处理失败' }))) as {
-            error?: string
-          }
-          throw new Error(errData.error || 'AI 处理失败')
+        if (runtime.strategy === 'disabled') {
+          throw new Error(runtime.reason || '当前未配置可用的 AI 模型')
         }
 
-        if (!res.body) throw new Error('无响应流')
-        const reader = res.body.getReader()
-        if (!reader) throw new Error('无法读取响应流')
+        if (isBrowserDirectConfig(runtime)) {
+          const systemPrompt =
+            actionKey === 'custom'
+              ? '你是专业的写作助手。用户给你一段文字和一个处理指令，请严格按指令处理并直接返回结果，不要添加任何说明或解释。'
+              : runtime.actionPrompt || ''
+          if (!systemPrompt) throw new Error('无效操作')
 
-        const decoder = new TextDecoder()
+          const userContent =
+            actionKey === 'custom'
+              ? `指令：${customInput || ''}\n\n文字内容：\n${effectiveInputText}`
+              : effectiveInputText
 
-        while (true) {
-          const { done, value } = await reader.read()
-          if (done) break
+          output = await streamBrowserChatCompletion({
+            config: runtime,
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userContent },
+            ],
+            signal: controller.signal,
+            onDelta: (chunk) => {
+              if (!attachedToUi) return
+              setAiOutput((current) => current + chunk)
+            },
+          })
+        } else {
+          const res = await fetch('/api/editor/ai', {
+            method: 'POST',
+            signal: controller.signal,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: actionKey,
+              text: effectiveInputText,
+              ...(customInput ? { customPrompt: customInput } : {}),
+            }),
+          })
 
-          const chunk = decoder.decode(value, { stream: true })
-          if (!chunk) continue
-
-          output += chunk
-
-          if (attachedToUi) {
-            setAiOutput((current) => current + chunk)
+          if (!res.ok) {
+            const errData = (await res
+              .json()
+              .catch(() => ({ error: 'AI 处理失败' }))) as {
+              error?: string
+            }
+            throw new Error(errData.error || 'AI 处理失败')
           }
-        }
 
-        const tail = decoder.decode()
-        if (tail) {
-          output += tail
-          if (attachedToUi) {
-            setAiOutput((current) => current + tail)
+          if (!res.body) throw new Error('无响应流')
+          const reader = res.body.getReader()
+          if (!reader) throw new Error('无法读取响应流')
+
+          const decoder = new TextDecoder()
+
+          while (true) {
+            const { done, value } = await reader.read()
+            if (done) break
+
+            const chunk = decoder.decode(value, { stream: true })
+            if (!chunk) continue
+
+            output += chunk
+
+            if (attachedToUi) {
+              setAiOutput((current) => current + chunk)
+            }
+          }
+
+          const tail = decoder.decode()
+          if (tail) {
+            output += tail
+            if (attachedToUi) {
+              setAiOutput((current) => current + tail)
+            }
           }
         }
 

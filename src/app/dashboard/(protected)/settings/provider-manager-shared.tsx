@@ -23,6 +23,7 @@ export interface BaseProviderProfile {
   model: string
   api_key_masked: string
   is_default: number
+  connection_mode?: 'server' | 'browser'
   updated_at?: number
 }
 
@@ -38,6 +39,7 @@ export interface BaseProviderFormState {
   model: string
   api_key: string
   is_default: boolean
+  connection_mode?: 'server' | 'browser'
   api_key_masked?: string
 }
 
@@ -601,11 +603,72 @@ export function ProviderBasicFields<T extends BaseProviderFormState>({
           }
           className="w-full rounded-lg border border-[var(--editor-line)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--editor-ink)] outline-none focus:border-[var(--editor-accent)]"
         />
+        <div className="mt-2">
+          <label className="mb-1 block text-sm text-[var(--editor-muted)]">
+            调用方式
+          </label>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <label
+              className={`flex cursor-pointer items-start gap-2 rounded-lg border px-3 py-2 text-sm ${(editing.connection_mode || 'server') === 'browser' ? 'border-[var(--editor-accent)] bg-[var(--editor-accent)]/5' : 'border-[var(--editor-line)]'}`}
+            >
+              <input
+                type="radio"
+                name="connection_mode"
+                className="mt-0.5"
+                checked={(editing.connection_mode || 'server') === 'browser'}
+                onChange={() =>
+                  onChange({ connection_mode: 'browser' } as Partial<T>)
+                }
+              />
+              <span>
+                <span className="block font-medium text-[var(--editor-ink)]">
+                  浏览器直连（本机模型）
+                </span>
+                <span className="block text-xs text-[var(--editor-muted)]">
+                  由你的浏览器直接请求该地址，适合本机 Ollama。
+                </span>
+              </span>
+            </label>
+            <label
+              className={`flex cursor-pointer items-start gap-2 rounded-lg border px-3 py-2 text-sm ${(editing.connection_mode || 'server') === 'server' ? 'border-[var(--editor-accent)] bg-[var(--editor-accent)]/5' : 'border-[var(--editor-line)]'}`}
+            >
+              <input
+                type="radio"
+                name="connection_mode"
+                className="mt-0.5"
+                checked={(editing.connection_mode || 'server') === 'server'}
+                onChange={() =>
+                  onChange({ connection_mode: 'server' } as Partial<T>)
+                }
+              />
+              <span>
+                <span className="block font-medium text-[var(--editor-ink)]">
+                  服务端代理
+                </span>
+                <span className="block text-xs text-[var(--editor-muted)]">
+                  由服务器请求该地址（现有方式，适合远程 API）。
+                </span>
+              </span>
+            </label>
+          </div>
+        </div>
         {editing.provider === 'ollama' ? (
-          <div className="mt-1 text-xs text-amber-600">
-            如果应用部署在远程服务器，<code>localhost</code>{' '}
-            指向的是服务器本机，不是你的电脑。请将 Base URL 改为服务器可访问的
-            Ollama 地址（公网 IP/域名、Tailscale IP 或隧道地址）。
+          <div className="mt-2 text-xs text-amber-600">
+            {(editing.connection_mode || 'server') === 'browser' ? (
+              '浏览器直连本机 Ollama 时，请启动时放行站点来源，例如：OLLAMA_ORIGINS="http://localhost:3000" ollama serve（把地址换成你实际访问博客的 origin；也可用 * 放行调试）。'
+            ) : (
+              <>
+                如果应用部署在远程服务器，<code>localhost</code>{' '}
+                指向的是服务器本机，不是你的电脑。请将 Base URL
+                改为服务器可访问的 Ollama 地址（公网 IP/域名、Tailscale IP
+                或隧道地址）。
+              </>
+            )}
+          </div>
+        ) : (editing.connection_mode || 'server') === 'browser' ? (
+          <div className="mt-2 text-xs text-amber-600">
+            浏览器直连模式下，该模型地址需允许来自当前站点的浏览器请求（CORS）。本机
+            Ollama 需设置 OLLAMA_ORIGINS。
           </div>
         ) : null}
       </div>

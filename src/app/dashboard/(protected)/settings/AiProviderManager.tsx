@@ -52,6 +52,7 @@ function createEmptyForm(): ProviderFormState {
     max_tokens: 2000,
     api_key: '',
     is_default: false,
+    connection_mode: 'server',
     api_key_masked: '',
   }
 }
@@ -71,6 +72,9 @@ function mapProfileToForm(profile: ProviderProfile): ProviderFormState {
     max_tokens: clampMaxTokens(Number(profile.max_tokens)),
     api_key: '',
     is_default: profile.is_default === 1,
+    connection_mode:
+      profile.connection_mode ||
+      (profile.provider === 'ollama' ? 'browser' : 'server'),
     api_key_masked: profile.api_key_masked || '',
   }
 }
@@ -170,6 +174,7 @@ export function AiProviderManager() {
         api_key_url: '',
         base_url: '',
         model: '',
+        connection_mode: 'server',
       })
     } else {
       const preset = AI_PROVIDER_MAP[presetId]
@@ -185,6 +190,7 @@ export function AiProviderManager() {
         base_url: preset.baseUrl,
         model: preset.defaultModel,
         name: editing.name.trim() ? editing.name : preset.name,
+        connection_mode: preset.id === 'ollama' ? 'browser' : 'server',
       })
     }
 
@@ -362,6 +368,7 @@ export function AiProviderManager() {
         temperature: clampTemperature(editing.temperature),
         max_tokens: clampMaxTokens(editing.max_tokens),
         is_default: editing.is_default,
+        connection_mode: editing.connection_mode || 'server',
       }
 
       if (editing.id) payload.id = editing.id
