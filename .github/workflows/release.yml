@@ -38,6 +38,8 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+        env:
+          LEFTHOOK: 0
 
       - name: Create release PR or tag versions
         uses: changesets/action@v1
