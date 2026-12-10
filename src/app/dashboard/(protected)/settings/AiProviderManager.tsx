@@ -14,6 +14,13 @@ import {
   normalizeBaseUrl,
 } from '@/features/ai/config/ai-provider-profiles'
 import {
+  checkOllamaConnection,
+  getOllamaModels,
+  normalizeOllamaBaseUrl,
+} from '@/features/ai/providers/ollama/ollama.models'
+import { markLocalOllamaDisconnected } from '@/features/ai/client/local/local-ollama-state'
+import type { LocalAIConnectionResult } from '@/features/ai/types/local-ai'
+import {
   createModelOptions,
   ProviderBasicFields,
   ProviderDialog,
@@ -100,6 +107,8 @@ export function AiProviderManager() {
     success: boolean
     message: string
   } | null>(null)
+  const [localConnection, setLocalConnection] =
+    useState<LocalAIConnectionResult | null>(null)
 
   const [templateModalOpen, setTemplateModalOpen] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState<ProviderProfile | null>(null)
@@ -145,12 +154,20 @@ export function AiProviderManager() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  const isBrowserOllamaEditing = (form: ProviderFormState | null) =>
+    Boolean(
+      form &&
+        form.provider === 'ollama' &&
+        (form.connection_mode || 'server') === 'browser',
+    )
+
   const openCreate = () => {
     setEditing(createEmptyForm())
     setModels([])
     setModelsSource(null)
     setModelsWarning('')
     setTestResult(null)
+    setLocalConnection(null)
   }
 
   const openEdit = (profile: ProviderProfile) => {
@@ -159,6 +176,7 @@ export function AiProviderManager() {
     setModelsSource(null)
     setModelsWarning('')
     setTestResult(null)
+    setLocalConnection(null)
   }
 
   const applyPreset = (presetId: string) => {
@@ -197,6 +215,8 @@ export function AiProviderManager() {
     setModels([])
     setModelsSource(null)
     setModelsWarning('')
+    setTestResult(null)
+    setLocalConnection(null)
     setTemplateModalOpen(false)
   }
 
@@ -219,8 +239,41 @@ export function AiProviderManager() {
 
     setLoadingModels(true)
     setModelsWarning('')
+    setTestResult(null)
 
     try {
+      if (isBrowserOllamaEditing(editing)) {
+        const baseUrl = normalizeOllamaBaseUrl(editing.base_url)
+        const next = await getOllamaModels(baseUrl)
+        const nextModels = next.map((m) => ({
+          id: m.name || m.model,
+          name: m.name || m.model,
+        }))
+        setModels(nextModels)
+        setModelsSource('provider')
+        setModelsWarning('')
+        setLocalConnection({
+          success: true,
+          status: nextModels.length > 0 ? 'connected' : 'model-unavailable',
+          models: next,
+          message:
+            nextModels.length > 0
+              ? `已从本机 Ollama 加载 ${nextModels.length} 个模型`
+              : 'Ollama 已连接，但未发现可用模型。',
+        })
+        if (nextModels.length > 0) {
+          if (!editing.model.trim()) {
+            setEditing((prev) =>
+              prev ? { ...prev, model: nextModels[0].id } : prev,
+            )
+          }
+          toast.success(`已加载 ${nextModels.length} 个模型`)
+        } else {
+          toast.warning('Ollama 已连接，但未发现可用模型')
+        }
+        return
+      }
+
       const params = new URLSearchParams({
         provider: editing.provider,
         provider_type: editing.provider_type,
@@ -263,6 +316,14 @@ export function AiProviderManager() {
     } catch (error) {
       const message =
         error instanceof Error ? error.message : '获取模型列表失败'
+      if (isBrowserOllamaEditing(editing)) {
+        setLocalConnection({
+          success: false,
+          status: 'error',
+          error: message,
+          message,
+        })
+      }
       toast.error(message)
       setModels([])
       setModelsSource(null)
@@ -274,6 +335,70 @@ export function AiProviderManager() {
 
   const handleTest = async () => {
     if (!editing) return
+
+    if (isBrowserOllamaEditing(editing)) {
+      if (!editing.base_url.trim()) {
+        toast.error('请填写 Base URL')
+        return
+      }
+      setTesting(true)
+      setTestResult(null)
+      setLocalConnection({ success: false, status: 'connecting', models: [] })
+      try {
+        const result = await checkOllamaConnection(editing.base_url, {
+          timeoutMs: 8000,
+        })
+        setLocalConnection(result)
+        if (result.success) {
+          const models = result.models || []
+          setModels(
+            models.map((m) => ({
+              id: m.name || m.model,
+              name: m.name || m.model,
+            })),
+          )
+          setModelsSource('provider')
+          setModelsWarning('')
+          if (!editing.model.trim() && models[0]) {
+            setEditing((prev) =>
+              prev
+                ? { ...prev, model: models[0].name || models[0].model }
+                : prev,
+            )
+          }
+          const latency =
+            typeof result.latency === 'number' ? ` · ${result.latency}ms` : ''
+          if (models.length === 0) {
+            setTestResult({
+              success: true,
+              message: `Ollama 已连接${latency}，但未发现可用模型`,
+            })
+          } else {
+            setTestResult({
+              success: true,
+              message: `连接成功（Ollama${latency}，${models.length} 个模型）`,
+            })
+          }
+        } else {
+          setTestResult({
+            success: false,
+            message: result.message || result.error || '连接失败',
+          })
+        }
+      } catch (error) {
+        const message = error instanceof Error ? error.message : '连接失败'
+        setLocalConnection({
+          success: false,
+          status: 'error',
+          message,
+          error: message,
+        })
+        setTestResult({ success: false, message })
+      } finally {
+        setTesting(false)
+      }
+      return
+    }
 
     if (!editing.base_url.trim() || !editing.model.trim()) {
       toast.error('请填写 Base URL 和模型')
@@ -506,6 +631,48 @@ export function AiProviderManager() {
             onChange={updateEditing}
             onFetchModels={handleFetchModels}
           />
+
+          {isBrowserOllamaEditing(editing) ? (
+            <div className="mt-3 rounded-lg border border-[var(--editor-line)] bg-[var(--editor-soft)] px-3 py-2 text-sm">
+              <div className="flex items-center justify-between gap-2">
+                <div className="font-medium text-[var(--editor-ink)]">
+                  本机 Ollama 连接状态
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    markLocalOllamaDisconnected()
+                    setLocalConnection({
+                      success: false,
+                      status: 'disconnected',
+                      models: [],
+                      message: '已断开本机连接',
+                    })
+                    setTestResult(null)
+                  }}
+                  className="rounded-md border border-[var(--editor-line)] px-2 py-1 text-xs text-[var(--editor-muted)] hover:bg-[var(--editor-panel)]"
+                >
+                  断开连接
+                </button>
+              </div>
+              <div className="mt-1 text-xs text-[var(--editor-muted)]">
+                {!localConnection &&
+                  '尚未检测。点击“测试连接”后，浏览器会直接请求本机 Ollama。'}
+                {localConnection?.status === 'connecting' &&
+                  '正在连接本机 Ollama...'}
+                {localConnection?.status === 'connected' &&
+                  `已连接${typeof localConnection.latency === 'number' ? ` · ${localConnection.latency}ms` : ''} · ${(localConnection.models || []).length} 个模型`}
+                {localConnection?.status === 'model-unavailable' &&
+                  `已连接${typeof localConnection.latency === 'number' ? ` · ${localConnection.latency}ms` : ''}，但未发现可用模型`}
+                {localConnection?.status === 'disconnected' &&
+                  (localConnection.message || '已断开')}
+                {localConnection?.status === 'error' &&
+                  (localConnection.message ||
+                    localConnection.error ||
+                    '连接失败')}
+              </div>
+            </div>
+          ) : null}
 
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>

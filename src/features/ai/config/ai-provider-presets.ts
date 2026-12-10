@@ -202,11 +202,11 @@ export const AI_PROVIDER_PRESETS: AIProviderPreset[] = [
     name: 'Ollama',
     providerType: 'openai_compatible',
     category: '本地部署',
-    baseUrl: 'http://localhost:11434/v1',
-    defaultModel: 'llama3.2',
-    quickModels: ['llama3.2', 'qwen2.5:7b', 'deepseek-r1:8b'],
+    baseUrl: 'http://127.0.0.1:11434',
+    defaultModel: '',
+    quickModels: [],
     description:
-      'Ollama 服务，默认无需 API Key。若应用部署在远程服务器，请将 Base URL 改为服务器可访问的 Ollama 地址（如公网 IP/域名或隧道地址）。',
+      '连接当前设备上的 Ollama（浏览器直连，无需 API Key）。服务端模式使用 OpenAI 兼容地址（/v1）。',
   },
 ]
 

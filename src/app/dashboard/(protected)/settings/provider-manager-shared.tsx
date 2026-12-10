@@ -598,7 +598,9 @@ export function ProviderBasicFields<T extends BaseProviderFormState>({
           }
           placeholder={
             editing.provider === 'ollama'
-              ? 'http://<ollama-host>:<port>/v1'
+              ? (editing.connection_mode || 'server') === 'browser'
+                ? 'http://127.0.0.1:11434'
+                : 'http://<ollama-host>:<port>/v1'
               : 'https://api.example.com/v1'
           }
           className="w-full rounded-lg border border-[var(--editor-line)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--editor-ink)] outline-none focus:border-[var(--editor-accent)]"
@@ -655,7 +657,7 @@ export function ProviderBasicFields<T extends BaseProviderFormState>({
         {editing.provider === 'ollama' ? (
           <div className="mt-2 text-xs text-amber-600">
             {(editing.connection_mode || 'server') === 'browser' ? (
-              '浏览器直连本机 Ollama 时，请启动时放行站点来源，例如：OLLAMA_ORIGINS="http://localhost:3000" ollama serve（把地址换成你实际访问博客的 origin；也可用 * 放行调试）。'
+              '浏览器直连本机 Ollama 时，请先启动 Ollama，并允许当前站点 Origin。示例：OLLAMA_ORIGINS="https://your-blog.example.com" ollama serve（把地址换成你实际访问博客的 origin；仅本地调试时再考虑 *）。'
             ) : (
               <>
                 如果应用部署在远程服务器，<code>localhost</code>{' '}

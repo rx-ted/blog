@@ -1,3 +1,7 @@
+import { streamOllamaChat } from '@/features/ai/providers/ollama/ollama.chat'
+import { normalizeOllamaBaseUrl } from '@/features/ai/providers/ollama/ollama.models'
+import { isLocalOllamaDisconnected } from '@/features/ai/client/local/local-ollama-state'
+
 export type BrowserAiRuntimeConfig = {
   strategy: 'external-provider' | 'workers-ai' | 'disabled'
   connectionMode: 'server' | 'browser'
@@ -18,6 +22,19 @@ export type BrowserAiRuntimeConfig = {
 
 function normalizeBaseUrl(input: string): string {
   return input.trim().replace(/\/+$/, '')
+}
+
+export function isBrowserOllamaConfig(
+  config:
+    | Pick<BrowserAiRuntimeConfig, 'provider' | 'connectionMode'>
+    | null
+    | undefined,
+): boolean {
+  return Boolean(
+    config &&
+      config.connectionMode === 'browser' &&
+      config.provider === 'ollama',
+  )
 }
 
 function coerceText(value: unknown): string {
@@ -82,7 +99,17 @@ export function buildBrowserConnectionHint(
   config: BrowserAiRuntimeConfig,
 ): string {
   const host = config.isLocalHost ? '本机模型服务' : '模型服务'
-  return `无法连接${host}（${config.baseURL || ''}）。请确认服务已启动；若是本机 Ollama，请设置 OLLAMA_ORIGINS 允许当前站点来源后重启（例如 OLLAMA_ORIGINS="*" ollama serve）。`
+  const base = `无法连接${host}（${config.baseURL || ''}）。请确认服务已启动。`
+  if (config.provider === 'ollama') {
+    return `${base}
+如果是本机 Ollama，请检查：
+- 浏览器是否允许访问本地网络
+- Ollama 的 OLLAMA_ORIGINS 是否包含当前站点 Origin（例如 https://your-blog.example.com），修改后重启 Ollama`
+  }
+  if (config.isLocalHost) {
+    return `${base} 如果该服务需要 CORS，请允许当前站点 Origin。`
+  }
+  return base
 }
 
 async function* parseOpenAiSse(
@@ -148,6 +175,32 @@ export async function streamBrowserChatCompletion(options: {
   onDelta: (delta: string) => void
 }): Promise<string> {
   const { config, messages, signal, onDelta } = options
+
+  if (isBrowserOllamaConfig(config)) {
+    if (isLocalOllamaDisconnected()) {
+      throw new Error(
+        '本机 Ollama 已断开连接。请在 AI 设置中重新测试连接后再试。',
+      )
+    }
+    try {
+      return await streamOllamaChat({
+        baseURL: normalizeOllamaBaseUrl(config.baseURL),
+        model: config.model,
+        messages,
+        signal,
+        temperature: config.temperature,
+        maxTokens: config.maxTokens,
+        onDelta,
+      })
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') throw error
+      if (error instanceof TypeError) {
+        throw new Error(buildBrowserConnectionHint(config))
+      }
+      throw error instanceof Error ? error : new Error(String(error))
+    }
+  }
+
   const baseURL = normalizeBaseUrl(config.baseURL)
   const url = `${baseURL}/chat/completions`
   const headers: Record<string, string> = {
